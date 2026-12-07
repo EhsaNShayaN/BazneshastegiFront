@@ -27,7 +27,6 @@ export class CookieBannerComponent {
   accept() {
     this.restApiService.setCookieConsent()
       .subscribe(() => {
-        // hide banner after backend sets cookie
         location.reload();
       });
   }

@@ -1,6 +1,5 @@
 import {NgModule} from '@angular/core';
 import {RouterModule, Routes} from '@angular/router';
-import {UserLayout} from './shared/layouts/user-layout/user-layout';
 import {Pages} from './features/pages';
 import {Forms} from './features/forms/forms';
 import {AuthGuard} from './core/guards/auth.guard';
@@ -9,6 +8,7 @@ const pagesChildren: Routes = [
 // صفحات عمومی
   {path: 'auth', loadChildren: () => import('./features/auth/auth-module').then(m => m.AuthModule)},
   {path: 'about', loadChildren: () => import('./features/about/about-module').then(m => m.AboutModule)},
+  {path: 'track', loadChildren: () => import('./features/track/track-module').then(m => m.TrackModule)},
   {path: 'contact', loadChildren: () => import('./features/contact/contact-module').then(m => m.ContactModule)},
   {path: 'faq', loadChildren: () => import('./features/faq/faq-module').then(m => m.FaqModule)},
   {
@@ -22,17 +22,7 @@ const pagesChildren: Routes = [
       },
     ],
     canActivate: [AuthGuard]
-  },
-  // پنل کاربر
-  {
-    path: 'user',
-    component: UserLayout,
-    children: [
-      {path: '', loadChildren: () => import('./features/user-panel/user-panel-module').then(m => m.UserPanelModule)}
-    ]
-  },
-  // مسیر پیش‌فرض
-];
+  }];
 const routes: Routes = [
   {
     path: '',

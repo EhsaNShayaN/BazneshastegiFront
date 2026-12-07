@@ -35,7 +35,7 @@ export class InsertRequest {
   personLastName!: string;
   requestDate!: Date;
   requestTypeID!: string;
-  requestText!: string;
+  //requestText!: string;
   insertUserID!: string;
   //updateUserID!: string;
   requestFrom!: number;
@@ -89,6 +89,8 @@ export class InsertRequestComplementary {
   introducedToLookupID?: string;
   serviceCost?: number | null;
   deliveryCost?: number | null;
+  defaultInstalementCount?: number | null;
+  facilityInstalementAmount?: number | null;
 }
 
 export interface InsertRequestAttachment {

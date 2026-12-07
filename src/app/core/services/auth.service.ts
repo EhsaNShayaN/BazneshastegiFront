@@ -1,34 +1,37 @@
-import {Injectable} from '@angular/core';
-import {Router} from '@angular/router';
+import {computed, Injectable, signal} from '@angular/core';
+import {RestApiService} from '../rest-api.service';
+import {finalize} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  tokenName: string = 'bazneshastegi';
+  storageName = 'baz-s-c';
 
-  constructor(private router: Router) {
+  private readonly _token = signal<string | null>(
+    localStorage.getItem(this.storageName)
+  );
+
+  readonly token = this._token.asReadonly();
+
+  readonly isAuthenticated = computed(() => {
+    const token = this._token();
+    return !!token;
+  });
+
+  login(): void {
+    localStorage.setItem(this.storageName, 'true');
   }
 
-  // ورود کاربر و ذخیره JWT
-  login(token: string): void {
-    localStorage.setItem(this.tokenName, token);
-  }
-
-  // دریافت توکن
-  getToken(): string | null {
-    return localStorage.getItem(this.tokenName);
-  }
-
-  // بررسی ورود کاربر
-  isLoggedIn(): boolean {
-    const token = this.getToken();
-    return !!token; // فقط چک می‌کنه که توکن باشه
-  }
-
-  // خروج کاربر
-  logout(): void {
-    localStorage.removeItem(this.tokenName);
-    this.router.navigate(['/']);
+  logout(restApiService: RestApiService): void {
+    restApiService.ssoLogout()
+      .pipe(
+        finalize(() => {
+          localStorage.removeItem(this.storageName);
+          this._token.set(null);
+          window.location.reload();
+        })
+      )
+      .subscribe();
   }
 }

@@ -3,7 +3,6 @@ import {PureComponent} from '../../pure-component';
 import {PersonInfo, PersonInfoResponse} from '../../core/models/PersonInfoResponse';
 import {RestApiService} from '../../core/rest-api.service';
 import {RequestType, RequestTypeResponse} from '../../core/models/RequestTypeResponse';
-import {MatSelectChange} from '@angular/material/select';
 import {Router} from '@angular/router';
 import {GetRequestTypeGuide, GetRequestTypeGuideResponse} from '../../core/models/GetRequestTypeGuideResponse';
 import {MatDialog} from '@angular/material/dialog';
@@ -45,8 +44,8 @@ export class Forms extends PureComponent implements OnInit, OnDestroy {
     });
   }
 
-  selectForm($event: MatSelectChange<string>) {
-    const requestType = this.requestTypes.find(s => s.requestTypeID === $event.value);
+  selectForm($event: string) {
+    const requestType = this.requestTypes.find(s => s.requestTypeID === $event);
     if (requestType) {
       this.restApiService.formSubmittedSubject.next('');
       const url = `/forms/${requestType.page.toLowerCase()}/${requestType.requestTypeID}`;
@@ -63,6 +62,7 @@ export class Forms extends PureComponent implements OnInit, OnDestroy {
   }
 
   componentAdded(cmp: BaseFormComponent) {
+    this.restApiService.formSubmittedSubject.next('');
     this.restApiService.getRequestTypeGuide(this.selectedRequestTypeId).subscribe((g: GetRequestTypeGuideResponse) => {
       this.requestTypeGuide = null;
       if (g.data.length > 0) {

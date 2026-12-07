@@ -1,4 +1,4 @@
-import {NgModule, provideBrowserGlobalErrorListeners} from '@angular/core';
+import {inject, NgModule, provideAppInitializer, provideBrowserGlobalErrorListeners} from '@angular/core';
 import {BrowserModule, DomSanitizer} from '@angular/platform-browser';
 import {HTTP_INTERCEPTORS, HttpClientModule, provideHttpClient} from '@angular/common/http';
 import {AuthInterceptor} from './core/services/auth.interceptor';
@@ -9,11 +9,6 @@ import {Pages} from './features/pages';
 import {SharedModule} from './shared/shared-module';
 import {Header} from './shared/layouts/header/header';
 import {Footer} from './shared/layouts/footer/footer';
-import {UserLayout} from './shared/layouts/user-layout/user-layout';
-import {AdminSidebar} from './shared/components/admin-sidebar/admin-sidebar';
-import {UserSidebar} from './shared/components/user-sidebar/user-sidebar';
-import {AdminHeader} from './shared/components/admin-header/admin-header';
-import {UserHeader} from './shared/components/user-header/user-header';
 import {AppSettings} from './app.settings';
 import {UrlSerializer} from '@angular/router';
 import {LowerCaseUrlSerializer} from './core/pipes/lower-case-url-serializer.pipe';
@@ -23,7 +18,6 @@ import {MatLine} from '@angular/material/core';
 import {Toolbar} from './theme/components/toolbar/toolbar';
 import {SocialIcons} from './theme/components/social-icons/social-icons';
 import {UserMenu} from './theme/components/user-menu/user-menu';
-import {JwtModule} from '@auth0/angular-jwt';
 import {BidiModule} from '@angular/cdk/bidi';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {Forms} from './features/forms/forms';
@@ -32,10 +26,7 @@ import {DatePipe} from '@angular/common';
 import {MatDialogModule} from '@angular/material/dialog';
 import {DialogContentComponent} from './features/dialog-content/dialog-content.component';
 import {CookieBannerComponent} from './theme/components/app-cookie-banner/app-cookie-banner';
-
-export function tokenGetter() {
-  return localStorage.getItem('jwt');
-}
+import {AppConfigService} from './core/services/config.service';
 
 @NgModule({
   declarations: [
@@ -48,11 +39,6 @@ export function tokenGetter() {
     ////////////////////////////
     Header,
     Footer,
-    UserLayout,
-    AdminSidebar,
-    UserSidebar,
-    AdminHeader,
-    UserHeader,
     DialogContentComponent,
   ],
   imports: [
@@ -63,12 +49,6 @@ export function tokenGetter() {
     AppRoutingModule,
     SharedModule,
     CookieBannerComponent,
-    JwtModule.forRoot({
-      config: {
-        tokenGetter,
-        allowedDomains: [],
-      }
-    }),
     MatMiniFabButton,
     MatCardAvatar,
     MatCardHeader,
@@ -79,6 +59,10 @@ export function tokenGetter() {
     DatePipe,
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
+    provideAppInitializer(() => {
+      const config = inject(AppConfigService);
+      return config.load();
+    }),
     AppSettings,
     {provide: UrlSerializer, useClass: LowerCaseUrlSerializer},
     AuthGuard,

@@ -11,7 +11,7 @@ export interface InsertInfo {
   personLastName: string;
   requestDate: string; // ISO datetime string e.g. "2025-09-18T11:18:27.321Z"
   requestTypeID: string;
-  requestText: string;
+  //requestText: string;
   insertUserID: string;
   updateUserID?: string | null;
   requestFrom: number;

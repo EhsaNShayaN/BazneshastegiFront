@@ -1,0 +1,109 @@
+<!--<div fxLayout="row" fxLayoutAlign="space-between center" class="w-100">
+  <div fxFlex="100" class="w-100">
+    <div>
+      <div>
+        <img src="/assets/shahrdari.png" alt="لوگو شهرداری"/>
+      </div>
+      <div>سازمان بازنشستگی شهرداری تهران</div>
+    </div>
+    <div>
+      <h2 class="text-center mb-0">بسمه تعالی</h2>
+      <h3 class="text-center mt-1 mb-2">فیش حقوقی</h3>
+    </div>
+    <div></div>
+  </div>
+</div>-->
+@if (pay) {
+  <div fxLayout="row" class="w-100">
+    <div fxFlex="100">
+      <mat-divider class="mt-1"></mat-divider>
+      <table class="w-100 mt-3 payslip-info">
+        <tr>
+          <td><b>نام:</b> {{ pay.personFirstName }}</td>
+          <td><b>نام خانوادگی:</b> {{ pay.personLastName }}</td>
+          <td><b>دوره:</b> {{ pay.currentYear }}/{{ pay.currentMonth }}</td>
+          <td><b>کد ملی:</b> {{ pay.personNationalCode }}</td>
+        </tr>
+        <tr>
+          <td><b>نوع استخدام:</b> {{ pay.personEmploymentTypeName }}</td>
+          <td><b>بانک:</b> {{ pay.personBankName }}</td>
+          <td><b>شعبه:</b> {{ pay.personBankBranchName }}</td>
+          <td><b>شماره حساب:</b> {{ pay.personAccount }}</td>
+        </tr>
+      </table>
+
+      <div fxLayout="row wrap" fxLayoutAlign="space-between start">
+        <div fxFlex="49">
+          <table [dataSource]="earningsDataSource" class="w-100 mt-3 payslip-info border-bottom" mat-table>
+            @for (column of earningsColumns; track column.key) {
+              <ng-container matColumnDef="{{column.key}}">
+                <th *matHeaderCellDef mat-header-cell>{{ column.name }}</th>
+                <td *matCellDef="let element; let i = index;" mat-cell>
+                  @switch (column.key) {
+                    @case ('row') {
+                      {{ i + 1 }}
+                    }
+                    @case ('payItemAmount') {
+                      {{ element.payItemAmount | number }}
+                    }
+                    @default {
+                      {{ element[column.key] }}
+                    }
+                  }
+                </td>
+              </ng-container>
+            }
+            <tr *matHeaderRowDef="earningsDisplayedColumns" mat-header-row></tr>
+            <tr *matRowDef="let element; columns: earningsDisplayedColumns;" mat-row></tr>
+          </table>
+        </div>
+        <div fxFlex="49">
+          <table [dataSource]="deductionsDataSource" class="w-100 mt-3 payslip-info border-bottom" mat-table>
+            @for (column of deductionsColumns; track column.key) {
+              <ng-container matColumnDef="{{column.key}}">
+                <th *matHeaderCellDef mat-header-cell>{{ column.name }}</th>
+                <td *matCellDef="let element; let i = index;" mat-cell>
+                  @switch (column.key) {
+                    @case ('row') {
+                      {{ i + 1 }}
+                    }
+                    @case ('payItemAmount') {
+                      {{ ((element.payItemAmount ?? 0) * -1) | number }}
+                    }
+                    @case ('remaining') {
+                      {{ element.remaining ? (element.remaining | number) : '-' }}
+                    }
+                    @case ('principal') {
+                      {{ element.principal ? (element.principal | number) : '-' }}
+                    }
+                    @default {
+                      {{ element[column.key] }}
+                    }
+                  }
+                </td>
+              </ng-container>
+            }
+            <tr *matHeaderRowDef="deductionsDisplayedColumns" mat-header-row></tr>
+            <tr *matRowDef="let element; columns: deductionsDisplayedColumns;" mat-row></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- جمع‌ها -->
+      <mat-divider class="mt-5"></mat-divider>
+      <table class="w-100 mt-3 payslip-info">
+        <tr>
+          <td class="w-50"><b>جمع حقوق و مزایا:</b> {{ pay.payCreditAmount | number }} ریال</td>
+          <td class="w-50"><b>جمع کسور:</b> {{ ((pay.payDebitAmount ?? 0) * -1) | number }} ریال</td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>مبلغ قابل پرداخت:</b> {{ pay.payAmount | number }} ریال</td>
+        </tr>
+      </table>
+      <div class="mt-3">
+        <b>مبلغ قابل پرداخت به حروف:</b>
+        <!--<div class="mt-1">{{ pay.payableAmountInWords }}</div>-->
+      </div>
+    </div>
+  </div>
+}

@@ -1,10 +1,138 @@
-<div class="mt-4">
-  <mat-form-field appearance="outline" class="w-100">
-    <mat-label>انتخاب فرم</mat-label>
-    <mat-select (selectionChange)="selectForm($event)">
-      @for (item of requestTypes; track item.requestTypeID) {
-        <mat-option [value]="item">{{ item.name }}</mat-option>
+<div class="bz-home">
+  <div class="bz-profile">
+
+    <!-- side menu (desktop) -->
+    <app-side-bar class="bz-aside"
+                  [personInfo]="personInfo"
+                  [requestTypes]="requestTypes"
+                  [selectedRequestTypeId]="selectedRequestTypeId"
+                  (selectionChanged)="selectForm($event)">
+    </app-side-bar>
+
+    <div class="bz-main">
+      @if (message) {
+        <div class="bz-alert">
+          <mat-icon>info</mat-icon>
+          <span>{{ message }}</span>
+        </div>
       }
-    </mat-select>
-  </mat-form-field>
+
+      <div class="bz-head">
+        <div class="bz-lines">
+          <span class="bz-line"></span>
+          <span class="bz-line"></span>
+          <span class="bz-line"></span>
+        </div>
+        <article>
+          <mat-icon>dashboard</mat-icon>
+          <span>
+            <b>میز کار مـــن</b>
+            فرم مورد نظر خود را انتخاب کنید
+          </span>
+        </article>
+      </div>
+
+      <!-- groups definition (template only) -->
+      @let groups = [
+        { title: 'گواهی‌ها و معرفی‌نامه‌ها', icon: 'workspace_premium',
+          pages: ['pay-fraction-certificate', 'salary-certificate', 'educational-introduction', 'ceremony-introduction', 'sport-introduction'] },
+        { title: 'وام‌ها', icon: 'account_balance_wallet',
+          pages: ['essential-loan', 'marriage-loan', 'city-bank-loan', 'imprest'] },
+        { title: 'تسهیلات و کمک‌هزینه‌ها', icon: 'volunteer_activism',
+          pages: ['nursinghelp', 'mariageaid', 'breakdown', 'grandinaid', 'special-illness-allowance', 'disabilityaid', 'deathaid', 'education-reward', 'stationary'] },
+        { title: 'سبد کالا', icon: 'shopping_cart',
+          pages: ['retired-goods-basket', 'heired-goods-basket'] },
+        { title: 'خدمات و اطلاعات شخصی', icon: 'manage_accounts',
+          pages: ['none', 'welfare-card', 'treatment-booklet', 'modifypersoninfo'] }
+      ];
+      @let allPages = [
+        'pay-fraction-certificate', 'salary-certificate', 'educational-introduction', 'ceremony-introduction', 'sport-introduction',
+        'essential-loan', 'marriage-loan', 'city-bank-loan', 'imprest',
+        'nursinghelp', 'mariageaid', 'breakdown', 'grandinaid', 'special-illness-allowance', 'disabilityaid', 'deathaid', 'education-reward', 'stationary',
+        'retired-goods-basket', 'heired-goods-basket',
+        'none', 'welfare-card', 'treatment-booklet', 'modifypersoninfo'
+      ];
+
+      <ng-template #cardTpl let-item>
+        <button type="button" class="card-item" (click)="selectForm(item)">
+          <span class="card-icon">
+            <mat-icon>
+              @switch (item.page.toLowerCase()) {
+                @case ('pay-fraction-certificate') { request_quote }
+                @case ('salary-certificate') { receipt_long }
+                @case ('educational-introduction') { school }
+                @case ('ceremony-introduction') { event }
+                @case ('sport-introduction') { sports_soccer }
+                @case ('essential-loan') { account_balance_wallet }
+                @case ('marriage-loan') { favorite }
+                @case ('city-bank-loan') { account_balance }
+                @case ('imprest') { payments }
+                @case ('nursinghelp') { medical_services }
+                @case ('mariageaid') { favorite_border }
+                @case ('breakdown') { accessible }
+                @case ('grandinaid') { local_hospital }
+                @case ('special-illness-allowance') { local_hospital }
+                @case ('disabilityaid') { accessible }
+                @case ('deathaid') { local_florist }
+                @case ('retired-goods-basket') { shopping_cart }
+                @case ('heired-goods-basket') { shopping_basket }
+                @case ('stationary') { edit_note }
+                @case ('education-reward') { emoji_events }
+                @case ('none') { group_add }
+                @case ('welfare-card') { credit_card }
+                @case ('treatment-booklet') { menu_book }
+                @case ('modifypersoninfo') { manage_accounts }
+                @default { description }
+              }
+            </mat-icon>
+          </span>
+          <span class="card-text">{{ item.name }}</span>
+          <mat-icon class="card-arrow">arrow_back</mat-icon>
+        </button>
+      </ng-template>
+
+      @if (requestTypes.length) {
+        @for (group of groups; track group.title) {
+          <section class="cards-group">
+            <h3 class="group-title">
+              <span class="group-icon"><mat-icon>{{ group.icon }}</mat-icon></span>
+              {{ group.title }}
+            </h3>
+            <div class="cards">
+              @for (item of requestTypes; track item.requestTypeID) {
+                @if (group.pages.includes(item.page.toLowerCase())) {
+                  <ng-container *ngTemplateOutlet="cardTpl; context: { $implicit: item }"></ng-container>
+                }
+              }
+            </div>
+          </section>
+        }
+
+        <!-- anything not in the groups above -->
+        <section class="cards-group">
+          <h3 class="group-title">
+            <span class="group-icon"><mat-icon>apps</mat-icon></span>
+            سایر خدمات
+          </h3>
+          <div class="cards">
+            @for (item of requestTypes; track item.requestTypeID) {
+              @if (!allPages.includes(item.page.toLowerCase())) {
+                <ng-container *ngTemplateOutlet="cardTpl; context: { $implicit: item }"></ng-container>
+              }
+            }
+          </div>
+        </section>
+      } @else {
+        <div class="cards">
+          @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+            <div class="card-item skeleton">
+              <span class="card-icon"></span>
+              <span class="card-text"></span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+  </div>
 </div>

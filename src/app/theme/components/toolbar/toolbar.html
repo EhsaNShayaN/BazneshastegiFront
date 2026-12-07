@@ -20,7 +20,7 @@
     </div>
     <div></div>
     <div fxLayout="row" fxLayoutAlign="end center" class="right-section" ngClass.xs="w-100">
-      @if (!authService.isLoggedIn()) {
+      @if (!authService.isAuthenticated()) {
         <a [routerLink]="['/login']" class="background-color not-link">
           ورود
         </a>

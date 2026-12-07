@@ -37,7 +37,7 @@ export class EssentialLoanComponent extends BaseFormComponent {
           facilityInstalementAmount: [{value: this.requestTypeConfig?.defaultInstalementAmount, disabled: true}, Validators.required],
           requestDescription: [''],
           attachments: this.fb.array(
-            this.requestTypes.map(s =>
+            this.requestTypeAttachments.map(s =>
               this.fb.group({
                 obj: [s],
                 type: [s.lookupName],
@@ -74,7 +74,7 @@ export class EssentialLoanComponent extends BaseFormComponent {
         personLastName: this.personInfo!.personLastName,
         requestDate: new Date(),
         requestTypeID: this.requestTypeID,
-        requestText: 'درخواست وام ضروری از طرف بازنشسته',
+        //requestText: 'درخواست وام ضروری از طرف بازنشسته',
         insertUserID: 'baz-1',
         requestFrom: 2,
       };
@@ -85,6 +85,8 @@ export class EssentialLoanComponent extends BaseFormComponent {
         facilityAmount: request.facilityAmount,
         referralToCommittee: request.referralToCommittee,
         requestDescription: request.requestDescription,
+        defaultInstalementCount: request.defaultInstalementCount,
+        facilityInstalementAmount: request.facilityInstalementAmount,
       };
       this.send(insert, insertComplementary);
     } else {
@@ -95,7 +97,7 @@ export class EssentialLoanComponent extends BaseFormComponent {
 
   installmentKeyUpEvent($event: KeyboardEvent) {
     //this.calculateLoanInstallment(this.form.get('facilityAmount')?.value);
-    this.restApiService.SetInstalementAmount(
+    this.restApiService.setInstallmentAmount(
       this.requestTypeID,
       ($event.target as HTMLInputElement).value ?? 0,
       this.requestTypeConfig?.defaultInstalementCount ?? 0)

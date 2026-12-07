@@ -35,7 +35,7 @@ export class StationaryComponent extends BaseFormComponent implements OnInit {
     this.form = this.fb.group({
       prizeReceiver: ['', Validators.required], // محصل یا دانشجو
       attachments: this.fb.array(
-        this.requestTypes.map(s =>
+        this.requestTypeAttachments.map(s =>
           this.fb.group({
             obj: [s],
             type: [s.lookupName],
@@ -69,7 +69,7 @@ export class StationaryComponent extends BaseFormComponent implements OnInit {
         personLastName: this.personInfo!.personLastName,
         requestDate: new Date(),
         requestTypeID: this.requestTypeID,
-        requestText: 'لوازم تحریر از طرف بازنشسته',
+        //requestText: 'لوازم تحریر از طرف بازنشسته',
         insertUserID: 'baz-1',
         requestFrom: 2,
       };

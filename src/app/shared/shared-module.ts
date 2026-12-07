@@ -9,16 +9,13 @@ import {MatCard, MatCardActions, MatCardContent, MatCardModule, MatCardTitle} fr
 import {MatFormField, MatInput, MatInputModule, MatLabel} from '@angular/material/input';
 import {MatError, MatFormFieldModule} from '@angular/material/form-field';
 import {CommentForm} from './components/comment-form/comment-form';
-import {TreeViewComponent} from './tree-view/tree-view.component';
 import {MatTooltip} from '@angular/material/tooltip';
 import {CustomCurrencyPipe} from '../core/pipes/custom-currency.pipe';
 import {SafeHtmlPipe} from '../core/pipes/safe-html.pipe';
 import {ReplaceUrlSpacesPipe} from '../core/pipes/replace-url-spaces.pipe';
 import {DirectivesModule} from '../core/directives/directives.module';
-import {LoadMoreComponent} from './load-more/load-more.component';
 import {MatProgressSpinner, MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {MatChipListbox, MatChipOption} from '@angular/material/chips';
-import {Comments} from './comments/comments';
 import {DefaultClassDirective, DefaultFlexDirective, DefaultLayoutAlignDirective, DefaultLayoutDirective, DefaultShowHideDirective} from 'ngx-flexible-layout';
 import {ToastrModule} from 'ngx-toastr';
 import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
@@ -32,16 +29,17 @@ import {MatPaginator} from '@angular/material/paginator';
 import {CommonModule} from '@angular/common';
 import {CurrencyInputComponent} from './components/currency-input/currency-input.component';
 import {CustomSelectComponent} from './components/custom-select/custom-select.component';
+import {Sidebar} from './components/side-bar/side-bar';
+import {RouterLink} from '@angular/router';
 
 @NgModule({
   declarations: [
     CommentForm,
+    Sidebar,
     /////////////////
     CustomCurrencyPipe,
     SafeHtmlPipe,
     ReplaceUrlSpacesPipe,
-    LoadMoreComponent,
-    Comments,
     CurrencyInputComponent,
     CustomSelectComponent,
   ],
@@ -99,7 +97,6 @@ import {CustomSelectComponent} from './components/custom-select/custom-select.co
     DefaultClassDirective,
     DefaultLayoutDirective,
     DefaultLayoutAlignDirective,
-    TreeViewComponent,
     //////////////////////
     MatCell,
     MatCellDef,
@@ -113,6 +110,7 @@ import {CustomSelectComponent} from './components/custom-select/custom-select.co
     MatTable,
     MatPaginator,
     MatError,
+    RouterLink,
   ],
   exports: [
     CommonModule,
@@ -122,10 +120,9 @@ import {CustomSelectComponent} from './components/custom-select/custom-select.co
     CustomCurrencyPipe,
     SafeHtmlPipe,
     ReplaceUrlSpacesPipe,
-    LoadMoreComponent,
-    Comments,
     MatDatepickerModule,
     MatNativeDateModule,
+    Sidebar,
     //////////////////////
     DefaultShowHideDirective,
     MatMenuTrigger,
@@ -161,7 +158,6 @@ import {CustomSelectComponent} from './components/custom-select/custom-select.co
     DefaultClassDirective,
     DefaultLayoutDirective,
     DefaultLayoutAlignDirective,
-    TreeViewComponent,
     CommentForm,
     //////////////////////
     MatCell,

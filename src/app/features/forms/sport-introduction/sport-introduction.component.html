@@ -60,7 +60,8 @@
             }
             <mat-option value="-1">سایر</mat-option>
           </mat-select>
-          <mat-error *ngIf="form.get('facilityGiverLookupID')?.touched && form.get('facilityGiverLookupID')?.hasError('required')">
+          <mat-error
+            *ngIf="form.get('facilityGiverLookupID')?.touched && form.get('facilityGiverLookupID')?.hasError('required')">
             معرفی به را انتخاب نمایید.
           </mat-error>
         </mat-form-field>
@@ -70,7 +71,8 @@
           <mat-form-field appearance="outline" class="w-100">
             <mat-label>نام معرفی به</mat-label>
             <input matInput formControlName="facilityGiverDesc">
-            <mat-error *ngIf="form.get('facilityGiverDesc')?.touched && form.get('facilityGiverDesc')?.hasError('required')">
+            <mat-error
+              *ngIf="form.get('facilityGiverDesc')?.touched && form.get('facilityGiverDesc')?.hasError('required')">
               نام معرفی به اجباری می باشد
             </mat-error>
           </mat-form-field>
@@ -79,8 +81,10 @@
       <div fxFlex="100" fxFlex.gt-xs="33.3" class="pr-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>درصد تخفیف</mat-label>
-          <input matInput formControlName="profitOrDiscountPercent" type="number" class="ltr text-left" [max]="99" [maxlength]="2">
-          <mat-error *ngIf="form.get('profitOrDiscountPercent')?.touched && form.get('profitOrDiscountPercent')?.hasError('required')">
+          <input matInput formControlName="profitOrDiscountPercent" type="number" class="ltr text-left" [max]="99"
+                 [maxlength]="2">
+          <mat-error
+            *ngIf="form.get('profitOrDiscountPercent')?.touched && form.get('profitOrDiscountPercent')?.hasError('required')">
             درصد تخفیف اجباری می باشد
           </mat-error>
         </mat-form-field>
@@ -94,7 +98,7 @@
       </mat-form-field>
     </div>
 
-    @if ((attachments.controls?.length ?? 0) > 0) {
+    @if (attachments.controls.length > 0) {
       <div class="control-row mb-2 doc-box">
         <h3>مدارک مورد نیاز</h3>
         <div formArrayName="attachments">

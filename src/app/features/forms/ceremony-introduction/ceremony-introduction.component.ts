@@ -49,7 +49,7 @@ export class CeremonyIntroductionComponent extends BaseFormComponent implements 
       applicantRelationship: ['خودم', Validators.required],
       requestDescription: [null],
       attachments: this.fb.array(
-        this.requestTypes.map(s =>
+        this.requestTypeAttachments.map(s =>
           this.fb.group({
             obj: [s],
             type: [s.lookupName],
@@ -79,7 +79,7 @@ export class CeremonyIntroductionComponent extends BaseFormComponent implements 
         personLastName: this.personInfo!.personLastName,
         requestDate: new Date(),
         requestTypeID: this.requestTypeID,
-        requestText: 'درخواست کارت رفاهی از طرف بازنشسته',
+        //requestText: 'درخواست کارت رفاهی از طرف بازنشسته',
         insertUserID: 'baz-1',
         requestFrom: 2,
       };

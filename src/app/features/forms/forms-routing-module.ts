@@ -25,6 +25,10 @@ import {ImprestComponent} from './imprest/imprest.component';
 import {NewRelatedComponent} from './new-related/new-related.component';
 import {PersonFormComponent} from './new-related/person-form/person-form.component';
 import {ModifyPersonInfoComponent} from './modify-person-info/modify-person-info.component';
+import {RetirementStatementsListComponent} from './retirement-statements/retirement-statements-list/retirement-statements-list.component';
+import {RetirementStatementDetailsComponent} from './retirement-statements/retirement-statement-details/retirement-statement-details.component';
+import {PaysListComponent} from './pays/pays-list/pays-list.component';
+import {PayDetailsComponent} from './pays/pay-details/pay-details.component';
 
 const routes: Routes = [
   {path: 'ceremony-introduction/:id', component: CeremonyIntroductionComponent},
@@ -49,11 +53,15 @@ const routes: Routes = [
   {path: 'retired-goods-basket/:id', component: RetiredGoodsBasketComponent},
   {path: 'heired-goods-basket/:id', component: HeirGoodsBasketComponent},
   {path: 'imprest/:id', component: ImprestComponent},
-  {path: 'none/:id', component: NewRelatedComponent},
+  {path: 'newrelationrequest/:id', component: NewRelatedComponent},
   {path: 'person', component: PersonFormComponent},
   {path: 'person/:id', component: PersonFormComponent},
   {path: 'person/:id/:tempId', component: PersonFormComponent},
   {path: 'modifypersoninfo/:id', component: ModifyPersonInfoComponent},
+  {path: 'retirement-statements', component: RetirementStatementsListComponent},
+  {path: 'retirement-statement/:id', component: RetirementStatementDetailsComponent},
+  {path: 'pays', component: PaysListComponent},
+  {path: 'pay/:id', component: PayDetailsComponent},
 ];
 
 @NgModule({

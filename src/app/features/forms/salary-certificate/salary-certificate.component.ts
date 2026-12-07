@@ -32,7 +32,7 @@ export class SalaryCertificateComponent extends BaseFormComponent implements OnI
       includeSalary: [false],
       includeHistory: [false],
       attachments: this.fb.array(
-        this.requestTypes.map(s =>
+        this.requestTypeAttachments.map(s =>
           this.fb.group({
             obj: [s],
             type: [s.lookupName],
@@ -58,7 +58,7 @@ export class SalaryCertificateComponent extends BaseFormComponent implements OnI
         personID: this.personInfo!.personID,
         requestDate: new Date(),
         requestTypeID: this.requestTypeID,
-        requestText: 'گواهی کسر از حقوق از طرف بازنشسته',
+        //requestText: 'گواهی کسر از حقوق از طرف بازنشسته',
         insertUserID: 'baz-1',
         requestFrom: 2
       };

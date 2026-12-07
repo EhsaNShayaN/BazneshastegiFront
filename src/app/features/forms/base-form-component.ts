@@ -42,7 +42,7 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
     {key: 'personLastName', name: 'نام خانوادگی'},
     {key: 'relationshipWithParentName', name: 'نسبت'},
     {key: 'educationTypeName', name: 'مقطع تحصیلی'},
-    {key: 'pensionaryIsUnderGauranteeText', name: 'تحت تکفل'},
+    {key: 'pensionaryIsUnderGauranteeText', name: 'وضعیت تکفل'},
     //{key: 'personNationalCode', name: 'کدملی'},
     {key: 'check', name: 'انتخاب'},
   ];
@@ -63,9 +63,7 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
   form!: FormGroup;
   personInfo: PersonInfo | null = null;
   requestTypeID: string = '';
-  requestTypes: RequestTypeAttachment[] = [];
-
-  //requestTypeGuide?: GetRequestTypeGuide;
+  requestTypeAttachments: RequestTypeAttachment[] = [];
 
   constructor() {
     super();
@@ -80,7 +78,7 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
             this.personInfo = personInfo;
             this.restApiService.getRequestTypeAttachment(this.requestTypeID).subscribe((b: RequestTypeAttachmentResponse) => {
               if (b.isSuccess) {
-                this.requestTypes = b.data;
+                this.requestTypeAttachments = b.data;
                 this.createForm();
               }
             });
@@ -210,9 +208,9 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
     this.message = `متقاضی گرامی درخواست شما با شماره پیگیری ${requestNO} در سامانه ثبت گردید. جهت مشاهده مراحل بررسی درخواست از طریق منوی پیگیری درخواست اقدام فرمایید.`;
     this.restApiService.formSubmittedSubject.next(this.message);
     this.toaster.success(CustomConstants.THE_OPERATION_WAS_SUCCESSFUL, '', {});
-    this.form.reset();
-    this.form.markAsPristine();
-    this.form.markAsUntouched();
+    this.form?.reset();
+    this.form?.markAsPristine();
+    this.form?.markAsUntouched();
     window.scrollTo({top: 0, behavior: 'smooth'});
     this.customFunction();
     this.stopLoading();
@@ -230,7 +228,7 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
           this.restApiService.insertComplementary(insertComplementary).subscribe({
             next: (b: InsertComplementaryResponse) => {
               if (b.isSuccess) {
-                if ((this.attachments.controls?.length ?? 0) > 0) {
+                if (this.attachments.controls.length > 0) {
                   this.insertAttachments(a.data.requestID, a.data.requestNO);
                 } else {
                   this.showResult(a.data.requestNO);
@@ -279,7 +277,7 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
     obs.subscribe({
       next: (b: BaseResult<T>) => {
         if (b.isSuccess) {
-          if ((this.attachments.controls?.length ?? 0) > 0) {
+          if (this.attachments.controls.length > 0) {
             this.insertAttachments(insert.requestID, insert.requestNO);
           } else {
             this.showResult(insert.requestNO);
@@ -296,11 +294,11 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
   }
 
   startLoading() {
-    this.btn.startLoading();
+    this.btn?.startLoading();
   }
 
   stopLoading() {
-    this.btn.stopLoading();
+    this.btn?.stopLoading();
   }
 
   ngOnDestroy() {

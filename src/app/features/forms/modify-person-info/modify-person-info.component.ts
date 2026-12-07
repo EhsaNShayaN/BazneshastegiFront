@@ -5,10 +5,10 @@ import {LookUpDataResponse} from '../../../core/models/LookUpResponse';
 import {MatSelectChange} from '@angular/material/select';
 import {PersonInfo} from '../../../core/models/PersonInfoResponse';
 import {BaseResult} from '../../../core/models/BaseResult';
-import {CustomConstants} from '../../../core/constants/custom.constants';
 import {BaseFormComponent} from '../base-form-component';
 import {InsertRequest} from '../pay-fraction-certificate/pay-fraction-certificate.model';
 import jMoment from 'moment-jalaali';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-modify-person-info',
@@ -21,6 +21,10 @@ export class ModifyPersonInfoComponent extends BaseFormComponent {
   cities: SelectItem[] = [];
   personCities: SelectItem[] = [];
   src = '/assets/no-profile.png';
+
+  constructor(private router: Router) {
+    super();
+  }
 
   override createForm() {
     this.restApiService.getLookupData('state', '').subscribe((states: LookUpDataResponse) => {
@@ -78,7 +82,6 @@ export class ModifyPersonInfoComponent extends BaseFormComponent {
   submit() {
     if (this.form.valid) {
       const values = this.form.getRawValue();
-      values.requestID = this.requestTypeID;
       console.log(values);
       const insert: InsertRequest = {
         personID: this.personInfo!.personID,
@@ -87,17 +90,18 @@ export class ModifyPersonInfoComponent extends BaseFormComponent {
         personLastName: this.personInfo!.personLastName,
         requestDate: new Date(),
         requestTypeID: this.requestTypeID,
-        requestText: 'درخواست اصلاح اطلاعات فردی از طرف بازنشسته',
+        //requestText: 'درخواست اصلاح اطلاعات فردی از طرف بازنشسته',
         insertUserID: 'baz-1',
         requestFrom: 2,
       };
       this.insert(insert).then(insertResponse => {
         if (insertResponse) {
-          const value = this.form.value;
-          value.requestId = insertResponse.data.requestID;
+          values.requestId = insertResponse.data.requestID;
+          values.requestTypeID = this.requestTypeID;
           this.restApiService.insertRequestForEditPersonInfo(values).subscribe((a: BaseResult<PersonInfo>) => {
-            this.toaster.success(CustomConstants.THE_OPERATION_WAS_SUCCESSFUL);
             this.stopLoading();
+            sessionStorage.setItem('modify-person-info', insertResponse.data.requestNO);
+            this.router.navigate(['/']);
           });
         }
       });

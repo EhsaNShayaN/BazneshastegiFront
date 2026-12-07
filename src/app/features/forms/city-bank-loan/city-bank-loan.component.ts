@@ -60,7 +60,7 @@ export class CityBankLoanComponent extends BaseFormComponent implements OnInit {
           requestDescription: [''],
           needGuarantor: [false, Validators.required],
           attachments: this.fb.array(
-            this.requestTypes.map(s =>
+            this.requestTypeAttachments.map(s =>
               this.fb.group({
                 obj: [s],
                 type: [s.lookupName],
@@ -132,7 +132,7 @@ export class CityBankLoanComponent extends BaseFormComponent implements OnInit {
         personLastName: this.personInfo!.personLastName,
         requestDate: new Date(),
         requestTypeID: this.requestTypeID,
-        requestText: 'درخواست وام بانک شهر از طرف بازنشسته',
+        //requestText: 'درخواست وام بانک شهر از طرف بازنشسته',
         insertUserID: 'baz-1',
         requestFrom: 2,
       };
@@ -157,7 +157,7 @@ export class CityBankLoanComponent extends BaseFormComponent implements OnInit {
 
   installmentKeyUpEvent($event: KeyboardEvent) {
     //this.calculateLoanInstallment(this.form.get('facilityAmount')?.value);
-    this.restApiService.SetInstalementAmount(
+    this.restApiService.setInstallmentAmount(
       this.requestTypeID,
       ($event.target as HTMLInputElement).value ?? 0,
       this.requestTypeConfig?.defaultInstalementCount ?? 0)

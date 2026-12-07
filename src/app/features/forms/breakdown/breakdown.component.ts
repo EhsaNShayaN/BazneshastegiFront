@@ -24,7 +24,7 @@ export class BreakdownComponent extends BaseFormComponent implements OnInit {
       applicantRelationship: ['خودم', Validators.required],
       requestDescription: [null],
       attachments: this.fb.array(
-        this.requestTypes.map(s =>
+        this.requestTypeAttachments.map(s =>
           this.fb.group({
             obj: [s],
             type: [s.lookupName],
@@ -49,7 +49,7 @@ export class BreakdownComponent extends BaseFormComponent implements OnInit {
         personLastName: this.personInfo!.personLastName,
         requestDate: new Date(),
         requestTypeID: this.requestTypeID,
-        requestText: 'از کار افتادگی از طرف بازنشسته',
+        //requestText: 'از کار افتادگی از طرف بازنشسته',
         insertUserID: 'baz-1',
         requestFrom: 2,
       };

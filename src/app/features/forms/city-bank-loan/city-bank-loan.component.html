@@ -27,7 +27,7 @@
         </mat-error>-->
       </div>
       <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
-        @if ((branches?.length ?? 0) > 0) {
+        @if (branches.length > 0) {
           <app-custom-select
             formControlName="branchName"
             [items]="branches"

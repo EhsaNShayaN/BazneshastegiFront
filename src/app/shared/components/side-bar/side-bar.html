@@ -1,0 +1,89 @@
+<!-- groups definition (template only) -->
+@let groups = [
+  { title: 'گواهی‌ها و معرفی‌نامه‌ها', icon: 'workspace_premium',
+    pages: ['pay-fraction-certificate', 'salary-certificate', 'educational-introduction', 'ceremony-introduction', 'sport-introduction'] },
+  { title: 'وام‌ها', icon: 'account_balance_wallet',
+    pages: ['essential-loan', 'marriage-loan', 'city-bank-loan', 'imprest'] },
+  { title: 'تسهیلات و کمک‌هزینه‌ها', icon: 'volunteer_activism',
+    pages: ['nursinghelp', 'mariageaid', 'breakdown', 'grandinaid', 'special-illness-allowance', 'disabilityaid', 'deathaid', 'education-reward', 'stationary'] },
+  { title: 'سبد کالا', icon: 'shopping_cart',
+    pages: ['retired-goods-basket', 'heired-goods-basket'] },
+  { title: 'خدمات و اطلاعات شخصی', icon: 'manage_accounts',
+    pages: ['none', 'welfare-card', 'treatment-booklet', 'modifypersoninfo'] }
+];
+@let allPages = [
+  'pay-fraction-certificate', 'salary-certificate', 'educational-introduction', 'ceremony-introduction', 'sport-introduction',
+  'essential-loan', 'marriage-loan', 'city-bank-loan', 'imprest',
+  'nursinghelp', 'mariageaid', 'breakdown', 'grandinaid', 'special-illness-allowance', 'disabilityaid', 'deathaid', 'education-reward', 'stationary',
+  'retired-goods-basket', 'heired-goods-basket',
+  'none', 'welfare-card', 'treatment-booklet', 'modifypersoninfo'
+];
+
+<aside class="bz-aside">
+  <ul class="bz-nav-side">
+    <!-- user -->
+    <li class="bz-nav-item bz-nav-user">
+      <div class="bz-nav-link">
+        <span class="bz-icon"><mat-icon>person</mat-icon></span>
+        <span>
+          @if (personInfo) {
+            {{ personInfo.personFirstName }} {{ personInfo.personLastName }}
+            <small>{{ personInfo.pensionaryStatusName }}</small>
+          } @else {
+            کاربر گرامی
+          }
+        </span>
+      </div>
+    </li>
+
+    <!-- home -->
+    <li class="bz-nav-item">
+      <a class="bz-nav-link" [routerLink]="'/'">
+        <span class="bz-icon"><mat-icon>home</mat-icon></span>
+        خانه
+      </a>
+    </li>
+
+    <!-- grouped forms (accordion) -->
+    @for (group of groups; track group.title) {
+      <li class="bz-nav-item bz-acc">
+        <label class="bz-nav-link bz-acc-head">
+          <input type="checkbox" class="bz-acc-toggle">
+          <span class="bz-icon"><mat-icon>{{ group.icon }}</mat-icon></span>
+          <span class="bz-acc-title">{{ group.title }}</span>
+          <mat-icon class="bz-acc-arrow">expand_more</mat-icon>
+        </label>
+        <div class="bz-sub-menu">
+          @for (item of requestTypes; track item.requestTypeID) {
+            @if (group.pages.includes(item.page.toLowerCase())) {
+              <a class="bz-sub-link" [class.active]="item.requestTypeID === selectedRequestTypeId"
+                 (click)="selectedRequestTypeId = item.requestTypeID; selectForm(item)">
+                {{ item.name }}
+              </a>
+            }
+          }
+        </div>
+      </li>
+    }
+
+    <!-- anything not in the groups above -->
+    <li class="bz-nav-item bz-acc">
+      <label class="bz-nav-link bz-acc-head">
+        <input type="checkbox" class="bz-acc-toggle">
+        <span class="bz-icon"><mat-icon>apps</mat-icon></span>
+        <span class="bz-acc-title">سایر خدمات</span>
+        <mat-icon class="bz-acc-arrow">expand_more</mat-icon>
+      </label>
+      <div class="bz-sub-menu">
+        @for (item of requestTypes; track item.requestTypeID) {
+          @if (!allPages.includes(item.page.toLowerCase())) {
+            <a class="bz-sub-link" [class.active]="item.requestTypeID === selectedRequestTypeId"
+               (click)="selectedRequestTypeId = item.requestTypeID; selectForm(item)">
+              {{ item.name }}
+            </a>
+          }
+        }
+      </div>
+    </li>
+  </ul>
+</aside>

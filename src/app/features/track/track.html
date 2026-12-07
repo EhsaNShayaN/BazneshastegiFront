@@ -1,0 +1,46 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form-container">
+  <div fxLayout="row wrap">
+    <div fxFlex="75" fxFlex.gt-xs="75">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>کد پیگیری</mat-label>
+        <input matInput onlyNumber formControlName="requestNO" class="ltr text-left">
+        <mat-error *ngIf="form.get('requestNO')?.hasError('required')">
+          کد پیگیری اجباری می باشد
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div fxFlex="25" fxFlex.gt-xs="25">
+      <button mat-raised-button color="primary" type="submit" class="mt-1 mr-2">پیگیری درخواست</button>
+    </div>
+  </div>
+</form>
+@if (dataSource) {
+  <table [dataSource]="dataSource" class="w-100 mt-3" mat-table multiTemplateDataRows>
+    @for (column of columnsToDisplay; track column.key) {
+      <ng-container matColumnDef="{{column.key}}">
+        <th *matHeaderCellDef mat-header-cell>{{ column.name }}</th>
+        <td *matCellDef="let element; let i = index;" mat-cell>
+          @switch (column.key) {
+            @case ('firstName') {
+              {{ element.firstName }}
+              {{ element.lastName }}
+            }
+            @case ('date') {
+              {{ convertToPersianDate(element.date) }}
+            }
+            @default {
+              {{ element[column.key] }}
+            }
+          }
+        </td>
+      </ng-container>
+    }
+    <ng-container matColumnDef="expand">
+      <th *matHeaderCellDef aria-label="row actions" mat-header-cell>&nbsp;</th>
+    </ng-container>
+    <tr *matHeaderRowDef="currentColumnsToDisplay" mat-header-row></tr>
+    <tr *matRowDef="let element; columns: currentColumnsToDisplay;" class="example-element-row" mat-row>
+    </tr>
+  </table>
+  <mat-paginator [length]="totalCount" [pageSizeOptions]="[10, 50, 100]"></mat-paginator>
+}

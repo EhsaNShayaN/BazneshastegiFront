@@ -1,7 +1,7 @@
 import {CustomConstants} from '../constants/custom.constants';
 
-export function endpoint() {
-  return CustomConstants.endpoint;
+export function endpoint(apiUrl: string) {
+  return apiUrl + CustomConstants.endpoint;
 }
 
 export function setCookie(name: string, val: string) {

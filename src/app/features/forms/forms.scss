@@ -108,3 +108,20 @@ div.mat-mdc-form-field-error,
 .m-minus {
   margin-top: -1rem;
 }
+
+::ng-deep {
+  .payslip-info {
+    &.border-bottom {
+      border-bottom: 1px solid #ddd;
+    }
+
+    td, th {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+
+    .mat-column-title {
+      width: 150px !important;
+    }
+  }
+}

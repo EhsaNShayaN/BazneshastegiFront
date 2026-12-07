@@ -1,19 +1,234 @@
 .login-container {
   direction: rtl;
+  position: relative;
+  min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 80vh;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #388e3c;
+
+  /* Material tokens for the white-on-green form */
+  --mdc-outlined-text-field-outline-color: rgba(255, 255, 255, 0.85);
+  --mdc-outlined-text-field-hover-outline-color: #fff;
+  --mdc-outlined-text-field-focus-outline-color: #fff;
+  --mdc-outlined-text-field-outline-width: 3px;
+  --mdc-outlined-text-field-focus-outline-width: 3px;
+  --mdc-outlined-text-field-label-text-color: #fff;
+  --mdc-outlined-text-field-hover-label-text-color: #fff;
+  --mdc-outlined-text-field-focus-label-text-color: #fff;
+  --mdc-outlined-text-field-input-text-color: #fff;
+  --mdc-outlined-text-field-caret-color: #fff;
+  --mdc-outlined-text-field-container-shape: 10px;
+  --mdc-outlined-text-field-error-outline-color: #ffc9c9;
+  --mdc-outlined-text-field-error-hover-outline-color: #ffc9c9;
+  --mdc-outlined-text-field-error-focus-outline-color: #ffc9c9;
+  --mdc-outlined-text-field-error-label-text-color: #fff;
+  --mdc-outlined-text-field-error-focus-label-text-color: #fff;
+  --mdc-outlined-text-field-error-hover-label-text-color: #fff;
+  --mat-form-field-container-height: 66px;
+  --mat-form-field-container-vertical-padding: 21px;
+  --mat-form-field-container-text-size: 16px;
+  --mdc-outlined-text-field-label-text-size: 15px;
+/* ---------- HIDE NUMBER INPUT SPINNERS ---------- */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+  .shape-before,
+  .shape-after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    max-width: 350px;
+    width: 30vw;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .shape-after {
+    right: auto;
+    left: 0;
+  }
+
+  .login-main {
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px 16px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+  }
 
   .login-card {
     width: 100%;
-    max-width: 400px;
-    padding: 2rem;
-    text-align: center;
+    max-width: 450px;
+    color: #fff;
+    text-align: right;
+  }
 
-    .full-width {
-      width: 100%;
-      margin-bottom: 1rem;
+  .brand {
+    display: block;
+    margin-bottom: 30px;
+
+    img {
+      max-width: 200px;
+      max-height: 150px;
+      display: block;
+    }
+  }
+
+  .title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #fff;
+    margin: 0 0 6px;
+  }
+
+  .subtitle {
+    display: block;
+    font-size: 16px;
+    color: #fff;
+    opacity: .95;
+    margin-bottom: 26px;
+  }
+
+  .form-group {
+    position: relative;
+    margin-bottom: 6px;
+
+    .field-icon {
+      position: absolute;
+      top: 21px;
+      left: 18px;
+      color: #fff;
+      pointer-events: none;
+      z-index: 2;
+    }
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  mat-error {
+    display: inline-block;
+    margin: -14px 6px 12px 0;
+    padding: 3px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #fff !important;
+    background-color: rgba(232, 74, 74, 0.85);
+  }
+
+  .btn-submit,
+  .btn-submit.mat-mdc-raised-button.mat-primary {
+    width: 100%;
+    height: 66px !important;
+    margin-top: 6px;
+    border-radius: 10px !important;
+    background-color: #fff !important;
+    color: #388e3c !important;
+    font-size: 17px !important;
+    font-weight: 700;
+    border: 2px solid transparent;
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35) !important;
+    transition: all .3s;
+
+    .mat-icon {
+      margin-right: 12px;
+      margin-left: 12px;
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.11) !important;
+      border-color: #fff;
+      color: #fff !important;
+    }
+  }
+
+  ::ng-deep {
+    .mat-mdc-form-field .mdc-text-field--outlined {
+      background-color: transparent !important;
+    }
+    .mat-mdc-form-field {
+      --mdc-outlined-text-field-outline-width: 3px;
+      --mdc-outlined-text-field-focus-outline-width: 3px;
+      --mat-form-field-outlined-outline-width: 3px;
+      --mat-form-field-outlined-focus-outline-width: 3px;
+    }
+
+    .mat-mdc-form-field .mdc-notched-outline > * {
+      border-color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    .mat-mdc-form-field.mat-focused .mdc-notched-outline > * {
+      border-color: #fff !important;
+    }
+.mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--invalid .mdc-floating-label ,.mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+    color: #ffffff!important;
+}
+ .mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field .mdc-notched-outline__notch {
+    border-left: none!important;
+    border-right:none!important;
+}
+    .mat-mdc-form-field input {
+      text-indent: 40px;
+      font-weight: 500;
+      color: #fff;
+            caret-color: #fff !important;
+
+    }
+
+    .mat-mdc-form-field input:-webkit-autofill {
+      -webkit-text-fill-color: #fff;
+      -webkit-box-shadow: 0 0 0 1000px #388e3c inset;
+      caret-color: #fff;
+    }
+
+    .mat-mdc-form-field-subscript-wrapper {
+      height: 16px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    align-items: flex-start;
+
+    .login-main {
+      padding-top: 48px;
+    }
+
+    .login-card {
+      margin: 0 auto;
+    }
+
+    .brand img {
+      max-width: 120px;
+    }
+
+    .title {
+      font-size: 22px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+    }
+
+    .shape-before,
+    .shape-after {
+      width: 50vw;
+      opacity: .6;
     }
   }
 }

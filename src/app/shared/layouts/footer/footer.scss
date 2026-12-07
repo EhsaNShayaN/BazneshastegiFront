@@ -1,38 +1,213 @@
 .footer {
   direction: rtl;
-  background-color: #1e1e1e;
-  color: white;
-  padding: 2rem 1rem;
+  margin-top: 40px;
+  color: #fff;
   font-size: 14px;
 
-  .footer-content {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 2rem;
-  }
+  .footer-main {
+    position: relative;
+    overflow: hidden;
+    padding: 44px 16px 36px;
+    background: linear-gradient(135deg, #388e3c 0%, #2e7d32 55%, #1b5e20 100%);
 
-  .footer-links a, .footer-social a {
-    display: block;
-    margin: 0.3rem 0;
-    color: #ccc;
-    text-decoration: none;
+    /* decorative shapes (same language as header/login) */
+    &:before,
+    &:after {
+      content: '';
+      position: absolute;
+      border: 26px solid rgba(255, 255, 255, 0.05);
+      border-radius: 48px;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
 
-    &:hover {
-      color: white;
+    &:before {
+      width: 260px;
+      height: 260px;
+      top: -150px;
+      left: 6%;
+    }
+
+    &:after {
+      width: 200px;
+      height: 200px;
+      bottom: -130px;
+      left: 32%;
     }
   }
 
-  .footer-social .social-icons a {
-    margin-left: 0.5rem;
+  .footer-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 48px;
+    align-items: center;
   }
 
+  /* ---------- brand ---------- */
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    .logo-footer {
+      flex: 0 0 auto;
+      width: 110px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      line-height: 1.6;
+
+      b {
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      span {
+        font-size: 13px;
+        opacity: .8;
+      }
+    }
+  }
+
+  /* ---------- contact ---------- */
+  .footer-contact {
+    h4 {
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      &:after {
+        content: '';
+        flex: 1 1 auto;
+        height: 2px;
+        background: linear-gradient(to left, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+      }
+    }
+  }
+
+  .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: background-color .3s;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    &.wide {
+      grid-column: 1 / -1;
+    }
+
+    .ci-icon {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+        color: #388e3c;
+      }
+    }
+
+    .ci-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.6;
+
+      small {
+        font-size: 12px;
+        font-weight: 400;
+        opacity: .75;
+      }
+    }
+
+    a {
+      color: #fff;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: embed;
+      letter-spacing: .5px;
+    }
+  }
+
+  /* ---------- bottom bar ---------- */
   .footer-bottom {
+    background-color: #174f1b;
     text-align: center;
-    margin-top: 2rem;
-    border-top: 1px solid #444;
-    padding-top: 1rem;
+    padding: 14px 16px;
     font-size: 12px;
-    color: #aaa;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  /* ---------- responsive ---------- */
+  @media screen and (max-width: 991px) {
+    .footer-content {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  @media screen and (max-width: 680px) {
+    .footer-main {
+      padding: 32px 16px 28px;
+    }
+
+    .footer-brand {
+      .logo-footer {
+        width: 86px;
+      }
+
+      .brand-text b {
+        font-size: 15px;
+      }
+    }
+
+    .contact-list {
+      grid-template-columns: 1fr;
+    }
   }
 }

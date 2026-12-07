@@ -36,6 +36,10 @@ import {ImprestComponent} from './imprest/imprest.component';
 import {NewRelatedComponent} from './new-related/new-related.component';
 import {PersonFormComponent} from './new-related/person-form/person-form.component';
 import {ModifyPersonInfoComponent} from './modify-person-info/modify-person-info.component';
+import {RetirementStatementsListComponent} from './retirement-statements/retirement-statements-list/retirement-statements-list.component';
+import {RetirementStatementDetailsComponent} from './retirement-statements/retirement-statement-details/retirement-statement-details.component';
+import {PaysListComponent} from './pays/pays-list/pays-list.component';
+import {PayDetailsComponent} from './pays/pay-details/pay-details.component';
 
 @NgModule({
   declarations: [
@@ -65,6 +69,10 @@ import {ModifyPersonInfoComponent} from './modify-person-info/modify-person-info
     NewRelatedComponent,
     PersonFormComponent,
     ModifyPersonInfoComponent,
+    RetirementStatementsListComponent,
+    RetirementStatementDetailsComponent,
+    PaysListComponent,
+    PayDetailsComponent,
   ],
   imports: [
     CommonModule,
@@ -106,6 +114,10 @@ import {ModifyPersonInfoComponent} from './modify-person-info/modify-person-info
     NewRelatedComponent,
     PersonFormComponent,
     ModifyPersonInfoComponent,
+    RetirementStatementsListComponent,
+    RetirementStatementDetailsComponent,
+    PaysListComponent,
+    PayDetailsComponent,
   ]
 })
 export class FormsSharedModule {

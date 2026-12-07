@@ -1,4 +1,4 @@
-import {Component, Output, EventEmitter, ViewChild, OnDestroy} from '@angular/core';
+import {Component, EventEmitter, OnDestroy, Output, ViewChild} from '@angular/core';
 import {AppSettings, Settings} from '../../../app.settings';
 import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
 import {PureComponent} from '../../../pure-component';
@@ -15,14 +15,13 @@ export class Toolbar extends PureComponent implements OnDestroy {
   @Output() onMenuIconClick: EventEmitter<any> = new EventEmitter<any>();
   public subscribeForm: UntypedFormGroup;
   public settings: Settings;
-  public profile: any;
   @ViewChild(MatMenuTrigger, {static: false}) trigger!: MatMenuTrigger;
   recheckIfInMenu: boolean;
   subscribe1: any;
 
-  constructor(public appSettings: AppSettings,
-              public formBuilder: UntypedFormBuilder,
-              public authService: AuthService) {
+  constructor(public authService: AuthService,
+              public appSettings: AppSettings,
+              public formBuilder: UntypedFormBuilder) {
     super();
     this.settings = this.appSettings.settings;
     this.recheckIfInMenu = false;

@@ -32,7 +32,6 @@
     "@angular/material": "^20.1.5",
     "@angular/platform-browser": "^20.1.0",
     "@angular/router": "^20.1.0",
-    "@auth0/angular-jwt": "^5.2.0",
     "jalaali-js": "^2.0.0",
     "jalali-moment": "^3.3.11",
     "moment-jalaali": "^0.10.4",

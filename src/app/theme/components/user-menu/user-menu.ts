@@ -1,4 +1,5 @@
 import {Component} from '@angular/core';
+import {RestApiService} from '../../../core/rest-api.service';
 import {AuthService} from '../../../core/services/auth.service';
 
 @Component({
@@ -10,11 +11,11 @@ import {AuthService} from '../../../core/services/auth.service';
 export class UserMenu {
   profile: any;
 
-  constructor(public authService: AuthService) {
+  constructor(private restApiService: RestApiService,
+              private authService: AuthService) {
   }
 
   logout() {
-    /*this.restApiService.logout().pipe(first()).subscribe((d: boolean) => {
-    });*/
+    this.authService.logout(this.restApiService);
   }
 }

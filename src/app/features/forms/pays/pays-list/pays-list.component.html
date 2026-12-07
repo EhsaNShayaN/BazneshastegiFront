@@ -1,0 +1,77 @@
+<!--<div fxLayout="row" fxLayoutAlign="space-between center" class="w-100">
+  <div fxFlex="100" class="w-100">
+    <div>
+      <div>
+        <img src="/assets/shahrdari.png" alt="لوگو شهرداری"/>
+      </div>
+      <div>سازمان بازنشستگی شهرداری تهران</div>
+    </div>
+    <div>
+      <h2 class="text-center mb-0">بسمه تعالی</h2>
+      <h3 class="text-center mt-1 mb-2">فیش حقوقی</h3>
+    </div>
+    <div></div>
+  </div>
+</div>-->
+@if (payslip) {
+  <div fxLayout="row" class="w-100">
+    <div fxFlex="100">
+      <mat-divider class="mt-1"></mat-divider>
+      <table class="w-100 mt-3 payslip-info">
+        <tr>
+          <td><b>نام:</b> {{ payslip.personFirstName }}</td>
+          <td><b>نام خانوادگی:</b> {{ payslip.personLastName }}</td>
+          <td><b>دوره:</b> {{ payslip.currentYear }}/{{ payslip.currentMonth }}</td>
+          <td><b>کد ملی:</b> {{ payslip.personNationalCode }}</td>
+        </tr>
+        <tr>
+          <td><b>نوع استخدام:</b> {{ payslip.personEmploymentTypeName }}</td>
+          <td><b>بانک:</b> {{ payslip.personBankName }}</td>
+          <td><b>شعبه:</b> {{ payslip.personBankBranchName }}</td>
+          <td><b>شماره حساب:</b> {{ payslip.personAccount }}</td>
+        </tr>
+      </table>
+
+      <div fxLayout="row wrap" fxLayoutAlign="space-between start">
+        <div fxFlex="100">
+          <table [dataSource]="earningsDataSource" class="w-100 mt-3 payslip-info border-bottom" mat-table>
+            @for (column of earningsColumns; track column.key) {
+              <ng-container matColumnDef="{{column.key}}">
+                <th class="text-center" *matHeaderCellDef mat-header-cell>{{ column.name }}</th>
+                <td class="text-center" *matCellDef="let element; let i = index;" mat-cell>
+                  @switch (column.key) {
+                    @case ('row') {
+                      {{ i + 1 }}
+                    }
+                    @case ('payAmount') {
+                      {{ element.payAmount | number }}
+                    }
+                    @case ('payDebitAmount') {
+                      {{ element.payDebitAmount | number }}
+                    }
+                    @case ('payCreditAmount') {
+                      {{ element.payCreditAmount | number }}
+                    }
+                    @case ('period') {
+                      {{ element.currentYear }}/{{ element.currentMonth }}
+                    }
+                    @case ('details') {
+                      <a mat-icon-button class="mobile-toggle" [routerLink]="['/forms/pay', element.payId]">
+                        <mat-icon>pageview</mat-icon>
+                      </a>
+                    }
+                    @default {
+                      {{ element[column.key] }}
+                    }
+                  }
+                </td>
+              </ng-container>
+            }
+            <tr *matHeaderRowDef="earningsDisplayedColumns" mat-header-row></tr>
+            <tr *matRowDef="let element; columns: earningsDisplayedColumns;" mat-row></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+}

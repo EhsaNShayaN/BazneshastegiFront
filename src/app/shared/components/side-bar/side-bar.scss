@@ -1,0 +1,127 @@
+/* ---------- SIDEBAR ACCORDION (pure CSS, no TS) ---------- */
+.bz-nav-side {
+  .bz-acc {
+    /* hide a group that has no forms */
+    &:not(:has(.bz-sub-link)) {
+      display: none;
+    }
+  }
+
+  .bz-acc-head {
+    position: relative;
+    margin: 0;
+
+    .bz-acc-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 0;
+      height: 0;
+    }
+
+    .bz-acc-title {
+      flex: 1 1 auto;
+    }
+
+    .bz-acc-arrow {
+      flex: 0 0 20px;
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      color: #9a9a9a;
+      transition: transform .3s, color .3s;
+    }
+  }
+
+  .bz-sub-menu {
+    display: none;
+    position: relative;
+    padding: 6px 0;
+    background-color: #f9f9f9;
+
+    &:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 3px;
+      background-color: #f0f0f0;
+      transform: translateY(-50%);
+    }
+  }
+
+  .bz-sub-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 15px;
+    padding: 10px 8px 10px 0;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(194, 194, 194, 0.4);
+    transition: color .3s, padding .3s;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:before {
+      content: '';
+      flex: 0 0 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #c8d6c9;
+      transition: background-color .3s;
+    }
+
+    &:hover {
+      color: #388e3c;
+      padding-right: 4px;
+
+      &:before {
+        background-color: #388e3c;
+      }
+    }
+
+    &.active {
+      color: #388e3c;
+      font-weight: 700;
+
+      &:before {
+        background-color: #388e3c;
+        box-shadow: 0 0 0 3px rgba(56, 142, 60, 0.18);
+      }
+    }
+  }
+
+  /* open: clicked, or contains the active form */
+  .bz-acc:has(.bz-acc-toggle:checked),
+  .bz-acc:has(.bz-sub-link.active) {
+    > .bz-sub-menu {
+      display: block;
+    }
+
+    .bz-acc-head {
+      color: #388e3c;
+
+      .bz-acc-arrow {
+        transform: rotate(180deg);
+        color: #388e3c;
+      }
+    }
+  }
+
+  /* the group with the active form can still be closed manually */
+  .bz-acc:has(.bz-sub-link.active):has(.bz-acc-toggle:checked) {
+    > .bz-sub-menu {
+      display: none;
+    }
+
+    .bz-acc-head .bz-acc-arrow {
+      transform: rotate(0deg);
+    }
+  }
+}

@@ -43,7 +43,7 @@ export class NursingHelpComponent extends BaseFormComponent implements OnInit {
       requestDescription: [null],
       issueTypeLookupID: [null, Validators.required],
       attachments: this.fb.array(
-        this.requestTypes.map(s =>
+        this.requestTypeAttachments.map(s =>
           this.fb.group({
             obj: [s],
             type: [s.lookupName],
@@ -68,7 +68,7 @@ export class NursingHelpComponent extends BaseFormComponent implements OnInit {
         personLastName: this.personInfo!.personLastName,
         requestDate: new Date(),
         requestTypeID: this.requestTypeID,
-        requestText: 'از کار افتادگی از طرف بازنشسته',
+        //requestText: 'از کار افتادگی از طرف بازنشسته',
         insertUserID: 'baz-1',
         requestFrom: 2,
       };

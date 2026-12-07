@@ -9,7 +9,6 @@ import {MatSelectChange} from '@angular/material/select';
 import {BaseResult} from '../../../../core/models/BaseResult';
 import {NewRelatedRequest} from '../new-related.model';
 import {ToastrService} from 'ngx-toastr';
-import {CustomConstants} from '../../../../core/constants/custom.constants';
 import {ActivatedRoute, Router} from '@angular/router';
 import {InsertRequest} from '../../pay-fraction-certificate/pay-fraction-certificate.model';
 import {PersonInfo} from '../../../../core/models/PersonInfoResponse';
@@ -93,41 +92,7 @@ export class PersonFormComponent extends BaseComponent implements OnInit, OnDest
               if (this.tempPersonID) {
                 this.restApiService.getTempPerson().subscribe((res: TempPersonsResponse) => {
                   this.tempPerson = res.data.find(s => s.tempPersonID === this.tempPersonID);
-                  const personBirthDate = this.tempPerson?.personBirthDate
-                    ? jMoment(this.tempPerson.personBirthDate)
-                    : null;
-                  this.form = this.fb.group({
-                    relationshipID: [this.tempPerson?.relationshipID, Validators.required],
-                    personFirstName: [this.tempPerson?.personFirstName, Validators.required],
-                    personLastName: [this.tempPerson?.personLastName, Validators.required],
-                    personNationalCode: [this.tempPerson?.personNationalCode, Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
-                    personFatherName: [this.tempPerson?.personFatherName, Validators.required],
-                    personCertificateNo: [this.tempPerson?.personCertificateNo, Validators.required],
-                    personBirthDate: [personBirthDate, Validators.required],
-
-                    personBirthPlaceStateID: [this.tempPerson?.personBirthPlaceStateID],
-                    personBirthPlaceCityID: [null],
-
-                    genderID: [this.tempPerson?.genderID, Validators.required],
-                    maritalStatusID: [this.tempPerson?.maritalStatusID, Validators.required],
-
-                    educationTypeID: [this.tempPerson?.educationTypeID],
-                    educationBranchID: [null],
-                    universityID: [this.tempPerson?.universityID],
-
-                    personPhone: [this.tempPerson?.personPhone],
-                    personCellPhone: [this.tempPerson?.personCellPhone, Validators.required],
-
-                    personStateID: [this.tempPerson?.personStateID, Validators.required],
-                    personCityID: [null, Validators.required],
-                    personRegion: [this.tempPerson?.personRegion, Validators.required],
-                    personArea: [this.tempPerson?.personArea, Validators.required],
-
-                    personPostalCode: [this.tempPerson?.personPostalCode, Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
-                    personAddress: [this.tempPerson?.personAddress, Validators.required],
-
-                    personDescription: [this.tempPerson?.personDescription],
-                  });
+                  this.createForm();
                   if (this.tempPerson?.personBirthPlaceStateID && this.tempPerson?.personBirthPlaceCityID) {
                     this.onStateChanged(this.tempPerson?.personBirthPlaceStateID, this.tempPerson?.personBirthPlaceCityID);
                   }
@@ -135,6 +100,8 @@ export class PersonFormComponent extends BaseComponent implements OnInit, OnDest
                     this.onPersonStateChanged(this.tempPerson?.personStateID, this.tempPerson?.personCityID);
                   }
                 });
+              } else {
+                this.createForm();
               }
             });
           });
@@ -163,7 +130,7 @@ export class PersonFormComponent extends BaseComponent implements OnInit, OnDest
         personLastName: this.personInfo!.personLastName,
         requestDate: new Date(),
         requestTypeID: this.requestTypeID,
-        requestText: 'درخواست افزودن وابسته جدید از طرف بازنشسته',
+        //requestText: 'درخواست افزودن وابسته جدید از طرف بازنشسته',
         insertUserID: 'baz-1',
         requestFrom: 2,
       };
@@ -171,26 +138,20 @@ export class PersonFormComponent extends BaseComponent implements OnInit, OnDest
         if (insertResponse) {
           const value = this.form.value;
           value.requestId = insertResponse.data.requestID;
+          const requestNo = insertResponse.data.requestNO;
+          value.requestTypeID = this.requestTypeID;
           if (this.tempPersonID) {
             value.tempPersonID = this.tempPersonID;
             this.restApiService.updateNewPerson(value).subscribe((a: BaseResult<NewRelatedRequest>) => {
+              this.redirect(requestNo);
+            }, (err) => {
               this.stopLoading();
-              this.toaster.success(CustomConstants.THE_OPERATION_WAS_SUCCESSFUL)
-                .onHidden.subscribe(() => {
-                this.router.navigate([`/forms/none/${this.requestTypeID}`]);
-              }, (err) => {
-                this.stopLoading();
-              });
             });
           } else {
             this.restApiService.insertNewPerson(value).subscribe((a: BaseResult<NewRelatedRequest>) => {
+              this.redirect(requestNo);
+            }, (err) => {
               this.stopLoading();
-              this.toaster.success(CustomConstants.THE_OPERATION_WAS_SUCCESSFUL)
-                .onHidden.subscribe(() => {
-                this.router.navigate([`/forms/none/${this.requestTypeID}`]);
-              }, (err) => {
-                this.stopLoading();
-              });
             });
           }
         } else {
@@ -255,6 +216,51 @@ export class PersonFormComponent extends BaseComponent implements OnInit, OnDest
         this.form.get('personCityID')?.setValue(cityId);
       }
     });
+  }
+
+  createForm() {
+    const personBirthDate = this.tempPerson?.personBirthDate
+      ? jMoment(this.tempPerson.personBirthDate)
+      : null;
+    this.form = this.fb.group({
+      relationshipID: [this.tempPerson?.relationshipID, Validators.required],
+      personFirstName: [this.tempPerson?.personFirstName, Validators.required],
+      personLastName: [this.tempPerson?.personLastName, Validators.required],
+      personNationalCode: [this.tempPerson?.personNationalCode, Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
+      personFatherName: [this.tempPerson?.personFatherName, Validators.required],
+      personCertificateNo: [this.tempPerson?.personCertificateNo, Validators.required],
+      personBirthDate: [personBirthDate, Validators.required],
+
+      personBirthPlaceStateID: [this.tempPerson?.personBirthPlaceStateID],
+      personBirthPlaceCityID: [null],
+
+      genderID: [this.tempPerson?.genderID, Validators.required],
+      maritalStatusID: [this.tempPerson?.maritalStatusID, Validators.required],
+
+      educationTypeID: [this.tempPerson?.educationTypeID],
+      educationBranchID: [null],
+      universityID: [this.tempPerson?.universityID],
+
+      personPhone: [this.tempPerson?.personPhone],
+      personCellPhone: [this.tempPerson?.personCellPhone, Validators.required],
+
+      personStateID: [this.tempPerson?.personStateID, Validators.required],
+      personCityID: [null, Validators.required],
+      personRegion: [this.tempPerson?.personRegion, Validators.required],
+      personArea: [this.tempPerson?.personArea, Validators.required],
+
+      personPostalCode: [this.tempPerson?.personPostalCode, Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
+      personAddress: [this.tempPerson?.personAddress, Validators.required],
+
+      personDescription: [this.tempPerson?.personDescription],
+    });
+  }
+
+  redirect(requestNO: string) {
+    this.stopLoading();
+    sessionStorage.setItem('new-related', requestNO);
+    this.router.navigate(['/forms/newrelationrequest', this.requestTypeID]);
+    //window.location.href = `/forms/newrelationrequest/${this.requestTypeID}`;
   }
 
   ngOnDestroy() {
