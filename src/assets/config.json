@@ -1,5 +1,5 @@
 {
   "production": false,
-  "loginBySSO": true,
+  "loginBySSO": false,
   "apiUrl": "https://localhost:7020"
 }
