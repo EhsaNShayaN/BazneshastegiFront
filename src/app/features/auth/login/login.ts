@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {mobileValidator} from '../../../core/utils/app-validators';
 import {PureComponent} from '../../../pure-component';
@@ -16,7 +16,7 @@ import {AuthService} from '../../../core/services/auth.service';
   styleUrl: './login.scss',
   standalone: false,
 })
-export class Login extends PureComponent implements OnInit {
+export class Login extends PureComponent implements OnInit, AfterViewInit {
   form: FormGroup;
   @ViewChild('btn') btn!: SubmitLoadingDirective;
   @ViewChild('ssoForm') ssoForm!: ElementRef<HTMLFormElement>;
@@ -26,21 +26,25 @@ export class Login extends PureComponent implements OnInit {
   constructor(private restApiService: RestApiService,
               private router: Router,
               private fb: FormBuilder,
-              private config0: AppConfigService,
+              private config: AppConfigService,
               private authService: AuthService) {
     super();
     this.form = this.fb.group({
-      nationalCode: [this.config0.production ? '' : '0045723702', Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
-      cellPhone: [this.config0.production ? '' : '09121017503', Validators.compose([Validators.required, mobileValidator])],
+      nationalCode: [this.config.production ? '' : '0045723702', Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
+      cellPhone: [this.config.production ? '' : '09121017503', Validators.compose([Validators.required, mobileValidator])],
     });
-    this.ssoUrl = `${endpoint(this.config0.apiUrl)}sso/login`;
-    this.sso = this.config0.loginBySSO;
+    this.ssoUrl = `${endpoint(this.config.apiUrl)}sso/login`;
+    this.sso = this.config.loginBySSO;
   }
 
   ngOnInit(): void {
-    console.log('isAuthenticated', this.authService.isAuthenticated());
+  }
+
+  ngAfterViewInit() {
     if (this.authService.isAuthenticated()) {
       this.router.navigate(['/']);
+    } else if (this.sso) {
+      this.loginBySSO();
     }
   }
 
