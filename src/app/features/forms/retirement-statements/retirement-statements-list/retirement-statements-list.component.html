@@ -1,1 +1,33 @@
-RetirementStatementsListComponent
+<div fxLayout="row" class="w-100">
+  <div fxFlex="100">
+    <mat-divider class="mt-1"></mat-divider>
+    <div fxLayout="row wrap" fxLayoutAlign="space-between start">
+      <div fxFlex="100">
+        <table [dataSource]="earningsDataSource" class="w-100 mt-3 payslip-info border-bottom" mat-table>
+          @for (column of earningsColumns; track column.key) {
+            <ng-container matColumnDef="{{column.key}}">
+              <th class="text-center" *matHeaderCellDef mat-header-cell>{{ column.name }}</th>
+              <td class="text-center" *matCellDef="let element; let i = index;" mat-cell>
+                @switch (column.key) {
+                  @case ('row') {
+                    {{ i + 1 }}
+                  }
+                  @case ('details') {
+                    <a mat-icon-button class="mobile-toggle" [routerLink]="['/forms/retirement-statement', element.retirementStatementId]">
+                      <mat-icon>pageview</mat-icon>
+                    </a>
+                  }
+                  @default {
+                    {{ element[column.key] }}
+                  }
+                }
+              </td>
+            </ng-container>
+          }
+          <tr *matHeaderRowDef="earningsDisplayedColumns" mat-header-row></tr>
+          <tr *matRowDef="let element; columns: earningsDisplayedColumns;" mat-row></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
