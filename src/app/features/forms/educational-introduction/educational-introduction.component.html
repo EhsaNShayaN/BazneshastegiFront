@@ -79,7 +79,7 @@
       <div fxFlex="100" fxFlex.gt-xs="33.3" class="pr-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>درصد تخفیف</mat-label>
-          <input matInput formControlName="profitOrDiscountPercent" type="number" class="ltr text-left" [max]="99" [maxlength]="2">
+          <input matInput formControlName="profitOrDiscountPercent" onlyNumber class="ltr text-left">
           <mat-error *ngIf="form.get('profitOrDiscountPercent')?.touched && form.get('profitOrDiscountPercent')?.hasError('required')">
             درصد تخفیف اجباری می باشد
           </mat-error>
