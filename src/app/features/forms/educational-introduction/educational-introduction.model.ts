@@ -6,5 +6,5 @@ export interface EducationalIntroductionRequest extends BaseInsertRequestComplem
   requestDescription: string;
   facilityGiverLookupID: string;
   facilityGiverDesc: string;
-  profitOrDiscountPercent: 0;
+  profitOrDiscountPercent: number;
 }

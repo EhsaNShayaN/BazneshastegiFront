@@ -37,7 +37,7 @@ export class EducationalIntroductionComponent extends BaseFormComponent implemen
       requestDescription: [null],
       facilityGiverLookupID: [null, Validators.required],
       facilityGiverDesc: [null],
-      profitOrDiscountPercent: [null, Validators.required],
+      profitOrDiscountPercent: [null, [Validators.required, Validators.pattern(/^[0-9۰-۹]{1,2}$/)]],
       attachments: this.fb.array(
         this.requestTypeAttachments.map(s =>
           this.fb.group({
@@ -92,7 +92,8 @@ export class EducationalIntroductionComponent extends BaseFormComponent implemen
             requestDescription: request.requestDescription,
             facilityGiverLookupID: request.facilityGiverLookupID,
             facilityGiverDesc: request.facilityGiverDesc,
-            profitOrDiscountPercent: request.profitOrDiscountPercent,
+            profitOrDiscountPercent: Number(String(request.profitOrDiscountPercent)
+              .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - '۰'.charCodeAt(0)))),
           };
           this.call<EducationalIntroductionRequest>(insertResponse.data, this.restApiService.insertRequestComplementary_IntroduceToEducationalPlace(model));
         }

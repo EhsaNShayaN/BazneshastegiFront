@@ -1,18 +1,18 @@
-import {Directive, HostListener} from '@angular/core';
+import {Directive, HostListener, Input} from '@angular/core';
 
 @Directive({
   selector: 'input[onlyNumber]',
   standalone: false
 })
 export class OnlyNumberDirective {
-  private persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+  @Input() allowPersianDigits = true;
 
   constructor() {
   }
 
   @HostListener('keypress', ['$event']) onInputChange(e: any) {
-    const verified = String.fromCharCode(e.which).match(/[^0-9]/g);
-    if (verified) {
+    const allowed = this.allowPersianDigits ? /^[0-9۰-۹]$/ : /^[0-9]$/;
+    if (!allowed.test(String.fromCharCode(e.which))) {
       e.preventDefault();
       return false;
     }
