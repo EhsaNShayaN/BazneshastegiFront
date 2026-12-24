@@ -16,10 +16,14 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
   styleUrl: './track.scss'
 })
 export class Track extends BaseComponent {
-  @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator | null = null;
+  @ViewChild(MatPaginator)
+  set paginator(value: MatPaginator | undefined) {
+    if (this.dataSource) this.dataSource.paginator = value ?? null;
+  }
   @ViewChild(MatSort, {static: true}) sort: MatSort | null = null;
   dataSource: MatTableDataSource<GetRequestHistoryByRequestNO> | null = null;
   columnsToDisplay = [
+    {key: 'rowNumber', name: 'ردیف'},
     {key: 'firstName', name: 'کاربر'},
     {key: 'roleName', name: 'نقش'},
     {key: 'date', name: 'تاریخ'},
@@ -43,8 +47,12 @@ export class Track extends BaseComponent {
 
   initDataSource(res: GetRequestHistoryByRequestNO[]) {
     this.totalCount = res.length;
+    if (this.dataSource) {
+      this.dataSource.paginator?.firstPage();
+      this.dataSource.data = res;
+      return;
+    }
     this.dataSource = new MatTableDataSource<GetRequestHistoryByRequestNO>(res);
-    this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
 

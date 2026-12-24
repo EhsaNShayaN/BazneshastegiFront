@@ -25,8 +25,11 @@
     @for (column of columnsToDisplay; track column.key) {
       <ng-container matColumnDef="{{column.key}}">
         <th *matHeaderCellDef mat-header-cell>{{ column.name }}</th>
-        <td *matCellDef="let element; let i = index;" mat-cell>
+        <td *matCellDef="let element; let i = dataIndex;" mat-cell>
           @switch (column.key) {
+            @case ('rowNumber') {
+              {{ page.pageIndex * page.pageSize + i + 1 }}
+            }
             @case ('firstName') {
               {{ element.firstName }}
               {{ element.lastName }}
@@ -48,5 +51,5 @@
     <tr *matRowDef="let element; columns: currentColumnsToDisplay;" class="example-element-row" mat-row>
     </tr>
   </table>
-  <mat-paginator [length]="totalCount" [pageSizeOptions]="[10, 50, 100]"></mat-paginator>
+  <mat-paginator #page [length]="totalCount" [pageSizeOptions]="[10, 50, 100]"></mat-paginator>
 }

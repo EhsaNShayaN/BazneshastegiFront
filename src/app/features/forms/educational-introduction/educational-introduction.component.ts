@@ -51,12 +51,22 @@ export class EducationalIntroductionComponent extends BaseFormComponent implemen
     });
   }
 
+  get isOtherPlace(): boolean {
+    return this.form.get('facilityGiverLookupID')?.value === '-1';
+  }
+
+  override customFunction() {
+    this.form.get('facilityGiverDesc')?.clearValidators();
+    this.form.get('facilityGiverDesc')?.updateValueAndValidity({emitEvent: false});
+  }
+
   placeChanged($event: MatSelectChange<any>) {
     const facilityGiverDescControl = this.form.get('facilityGiverDesc');
-    if ($event.value === '-1') {
+    if (this.isOtherPlace) {
       facilityGiverDescControl?.setValidators([Validators.required]);
     } else {
       facilityGiverDescControl?.clearValidators();
+      facilityGiverDescControl?.reset(null, {emitEvent: false});
       this.restApiService.getRequestTypeConfig(this.requestTypeID, $event.value, null, null, null)
         .subscribe((a: GetRequestTypeConfigResponse) => {
           this.form.get('profitOrDiscountPercent')?.setValue(a.data[0]?.profitOrDiscountPercent ?? 0);

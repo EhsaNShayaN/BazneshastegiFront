@@ -65,7 +65,7 @@
           </mat-error>
         </mat-form-field>
       </div>
-      @if (form.get('facilityGiverLookupID')?.value === '-1') {
+      @if (isOtherPlace) {
         <div fxFlex="100" fxFlex.gt-xs="33.3" class="pr-2">
           <mat-form-field appearance="outline" class="w-100">
             <mat-label>نام معرفی به</mat-label>
