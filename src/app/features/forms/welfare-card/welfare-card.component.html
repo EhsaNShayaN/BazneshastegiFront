@@ -3,7 +3,7 @@
 @if (form) {
   <form [formGroup]="form" (ngSubmit)="submit()" class="form-container">
     <div fxLayout="row wrap">
-      <div fxFlex="100" fxFlex.gt-xs="33.3">
+      <div fxFlex="100" fxFlex.gt-xs="33.3" class="pl-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>نوع صدور</mat-label>
           <mat-select formControlName="issueTypeLookupID" (selectionChange)="issueTypeChanged($event)">
@@ -17,13 +17,15 @@
           </mat-error>
         </mat-form-field>
       </div>
-      <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
-        <mat-form-field appearance="outline" class="w-100">
-          <mat-label>شماره کارت قبلی</mat-label>
-          <input matInput formControlName="previousCardNumber" onlyNumber class="ltr text-left">
-        </mat-form-field>
-      </div>
-      <div fxFlex="100" fxFlex.gt-xs="33.3">
+      @if (!isInitialIssue) {
+        <div fxFlex="100" fxFlex.gt-xs="33.3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>شماره کارت قبلی</mat-label>
+            <input matInput formControlName="previousCardNumber" onlyNumber class="ltr text-left">
+          </mat-form-field>
+        </div>
+      }
+      <div fxFlex="100" fxFlex.gt-xs="33.3" class="pr-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>هزینه صدور (ریال)</mat-label>
           <input matInput [disabled]="true" class="ltr text-left" [value]="defaultAmount | customCurrency">

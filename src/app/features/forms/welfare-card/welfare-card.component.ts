@@ -65,6 +65,10 @@ export class WelfareCardComponent extends BaseFormComponent implements OnInit {
     });
   }
 
+  get isInitialIssue(): boolean {
+    return Number(this.form.get('issueTypeLookupID')?.value) === 13001;
+  }
+
   submit() {
     console.log(this.form.getRawValue());
     if (this.form.valid) {
@@ -88,7 +92,7 @@ export class WelfareCardComponent extends BaseFormComponent implements OnInit {
         issueTypeLookupID: request.issueTypeLookupID,
         facilityReceiveTypeLookupID: request.facilityReceiveTypeLookupID,
         facilityReceiverFullName: request.facilityReceiverFullName,
-        previousCardNumber: request.previousCardNumber,
+        previousCardNumber: this.isInitialIssue ? '' : request.previousCardNumber,
         requestDescription: request.requestDescription,
       };
       this.send(insert, insertComplementary);
