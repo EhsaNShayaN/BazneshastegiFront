@@ -20,7 +20,6 @@ export class Track extends BaseComponent {
   @ViewChild(MatSort, {static: true}) sort: MatSort | null = null;
   dataSource: MatTableDataSource<GetRequestHistoryByRequestNO> | null = null;
   columnsToDisplay = [
-    {key: 'row', name: 'کاربر'},
     {key: 'firstName', name: 'کاربر'},
     {key: 'roleName', name: 'نقش'},
     {key: 'date', name: 'تاریخ'},
