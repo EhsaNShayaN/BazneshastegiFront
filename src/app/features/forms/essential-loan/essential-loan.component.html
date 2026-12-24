@@ -2,6 +2,9 @@
   <form [formGroup]="form" (ngSubmit)="submit()" class="form-container">
     <div fxLayout="row wrap">
 
+      <div fxFlex="100" fxFlex.gt-xs="100" class="mb-3 red-color">
+        *به میزان 4 درصد بعنوان کارمزد از وام کسر میگردد.
+      </div>
       <div fxFlex="100" fxFlex.gt-xs="33.3">
         <app-currency-input
           label="سقف مبلغ درخواستی(ریال)"
