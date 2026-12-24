@@ -5,14 +5,14 @@
     <div fxLayout="row wrap">
       <div fxFlex="100" fxFlex.gt-xs="50" class="pl-1">
         <mat-form-field appearance="outline" class="w-100">
-          <mat-label>دریافت کننده لوارم تحریر</mat-label>
+          <mat-label>دریافت کننده جایزه تحصیلی</mat-label>
           <mat-select formControlName="prizeReceiver" (selectionChange)="prizeChanged($event)">
             @for (prizeReceiver of prizeReceivers; track prizeReceiver.lookUpID) {
               <mat-option [value]="prizeReceiver.lookUpID">{{ prizeReceiver.lookUpName }}</mat-option>
             }
           </mat-select>
           <mat-error *ngIf="form.get('prizeReceiver')?.touched && form.get('prizeReceiver')?.hasError('required')">
-            انتخاب دریافت کننده لوارم تحریر اجباری می باشد
+            انتخاب دریافت کننده جایزه تحصیلی اجباری می باشد
           </mat-error>
         </mat-form-field>
       </div>
