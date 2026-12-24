@@ -32,9 +32,27 @@ export class OnlyNumberDirective implements OnInit, OnDestroy, Validator {
       : value;
   }
 
-  private normalize = () => {
+  private cleanDate(value: string): string {
+    return value.replace(/[^\d/-]/g, '');
+  }
+
+  private formatDate(value: string, deleting: boolean): string {
+    const digits = value.replace(/\D/g, '').slice(0, 8);
+    let result = digits.slice(0, 4);
+    if (digits.length >= 4) result += '/' + digits.slice(4, 6);
+    if (digits.length >= 6) result += '/' + digits.slice(6);
+    // Let Backspace remove a separator without immediately restoring it.
+    return deleting && !value.endsWith('/') ? result.replace(/\/$/, '') : result;
+  }
+
+  private normalize = (event: Event) => {
+    const deleting = (event as InputEvent).inputType?.startsWith('delete') ?? false;
     const input = this.input;
-    const clean = (value: string) => this.onlyNumber ? this.digits(value) : this.digits(value).replace(/[^0-9]/g, '');
+    const clean = (value: string) => {
+      const digits = this.digits(value);
+      if (this.onlyNumber === 'date') return this.formatDate(digits, deleting);
+      return this.onlyNumber === 'currency' ? digits : digits.replace(/\D/g, '');
+    };
     const value = clean(input.value);
     if (value === input.value) return;
     const cursor = input.selectionStart;
@@ -45,8 +63,18 @@ export class OnlyNumberDirective implements OnInit, OnDestroy, Validator {
 
   @HostListener('beforeinput', ['$event'])
   beforeInput(event: InputEvent) {
-    if (!event.data || event.isComposing || this.onlyNumber === 'date') return;
+    if (!event.data || event.isComposing) return;
     const digits = this.digits(event.data);
+    if (this.onlyNumber === 'date') {
+      const {value, selectionStart, selectionEnd} = this.input;
+      const start = selectionStart ?? value.length;
+      const end = selectionEnd ?? start;
+      const next = value.slice(0, start) + digits + value.slice(end);
+      if (this.cleanDate(digits) !== digits || this.digits(next).replace(/\D/g, '').length > 8) {
+        event.preventDefault();
+      }
+      return;
+    }
     if (/\D/.test(digits)) {
       event.preventDefault();
     } else if (this.input.type === 'number' && digits !== event.data && event.cancelable) {
