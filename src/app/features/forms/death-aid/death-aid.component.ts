@@ -18,6 +18,7 @@ export class DeathAidComponent extends BaseFormComponent implements OnInit {
     {key: 'mainPersonLastName', name: 'نام خانوادگی دریافت کننده'},
   ];
   currentColumnsToDisplay: string[] = this.columnsToDisplay.map(s => s.key);
+
   constructor() {
     super();
     this.getRelations();
@@ -28,7 +29,6 @@ export class DeathAidComponent extends BaseFormComponent implements OnInit {
 
   override createForm() {
     this.form = this.fb.group({
-      applicantRelationship: ['وابستگانم', Validators.required],
       requestDescription: [null],
       attachments: this.fb.array(
         this.requestTypeAttachments.map(s =>
@@ -42,7 +42,7 @@ export class DeathAidComponent extends BaseFormComponent implements OnInit {
   }
 
   submit() {
-    this.relatedPersonIDError = this.form.get('applicantRelationship')?.value === 'وابستگانم' && !this.relatedPersonID;
+    this.relatedPersonIDError = !this.relatedPersonID;
     console.log(this.form.getRawValue());
     if (this.form.valid && !this.relatedPersonIDError) {
       const request: DeathAidRequest = this.form.getRawValue();
@@ -64,7 +64,7 @@ export class DeathAidComponent extends BaseFormComponent implements OnInit {
             requestID: insertResponse.data.requestID,
             requestTypeID: this.requestTypeID,
             requestComplementaryID: '',
-            relatedPersonID: this.form.get('applicantRelationship')?.value === 'وابستگانم' ? this.relatedPersonID : '',
+            relatedPersonID: this.relatedPersonID,
             requestDescription: request.requestDescription
           };
           this.call<DeathAidRequest>(insertResponse.data, this.restApiService.insertRequestComplementary_Burial(model));
