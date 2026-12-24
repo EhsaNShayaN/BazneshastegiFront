@@ -1,3 +1,4 @@
+import {mobileValidator, nationalCodeValidator, postalCodeValidator} from '../../../core/utils/app-validators';
 import {Component} from '@angular/core';
 import {Validators} from '@angular/forms';
 import {SelectItem} from '../../../shared/components/custom-select/custom-select.component';
@@ -42,14 +43,14 @@ export class ModifyPersonInfoComponent extends BaseFormComponent {
     this.form = this.fb.group({
       personFirstName: [this.personInfo!.personFirstName, Validators.required],
       personLastName: [this.personInfo!.personLastName, Validators.required],
-      personNationalCode: [this.personInfo!.personNationalCode, Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
+      personNationalCode: [this.personInfo!.personNationalCode, [Validators.required, nationalCodeValidator]],
       personFatherName: [this.personInfo!.personFatherName, Validators.required],
       personCertificateNo: [this.personInfo!.personCertificateNo, Validators.required],
       personBirthDate: [personBirthDate, Validators.required],
       personBirthPlaceStateID: [this.personInfo!.personBirthPlaceStateID],
       personBirthPlaceCityID: [null],
 
-      personCellPhone: [this.personInfo!.personCellPhone, Validators.required],
+      personCellPhone: [this.personInfo!.personCellPhone, [Validators.required, mobileValidator]],
       personPhone: [this.personInfo!.personPhone],
 
       latitude: [null],
@@ -60,15 +61,15 @@ export class ModifyPersonInfoComponent extends BaseFormComponent {
       personRegion: [this.personInfo!.personRegion, Validators.required],
       personArea: [this.personInfo!.personArea, Validators.required],
 
-      personPostalCode: [this.personInfo!.personPostalCode, Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
+      personPostalCode: [this.personInfo!.personPostalCode, [Validators.required, postalCodeValidator]],
       personAddress: [this.personInfo!.personAddress, Validators.required],
 
       personCountryID: [''],
 
       backupFirstName: [this.personInfo!.backupFirstName, Validators.required],
       backupLastName: [this.personInfo!.backupLastName, Validators.required],
-      backupNationalCode: [this.personInfo!.backupNationalCode, Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
-      backupCellPhone: [this.personInfo!.backupCellphone, Validators.required],
+      backupNationalCode: [this.personInfo!.backupNationalCode, [Validators.required, nationalCodeValidator]],
+      backupCellPhone: [this.personInfo!.backupCellphone, [Validators.required, mobileValidator]],
       backupPhone: [this.personInfo!.backupPhone],
     });
     if (this.personInfo?.personBirthPlaceStateID && this.personInfo?.personBirthPlaceCityID) {

@@ -1,3 +1,4 @@
+import {mobileValidator, nationalCodeValidator, postalCodeValidator} from '../../../../core/utils/app-validators';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {BaseComponent} from '../../../../base-component';
@@ -226,7 +227,7 @@ export class PersonFormComponent extends BaseComponent implements OnInit, OnDest
       relationshipID: [this.tempPerson?.relationshipID, Validators.required],
       personFirstName: [this.tempPerson?.personFirstName, Validators.required],
       personLastName: [this.tempPerson?.personLastName, Validators.required],
-      personNationalCode: [this.tempPerson?.personNationalCode, Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
+      personNationalCode: [this.tempPerson?.personNationalCode, [Validators.required, nationalCodeValidator]],
       personFatherName: [this.tempPerson?.personFatherName, Validators.required],
       personCertificateNo: [this.tempPerson?.personCertificateNo, Validators.required],
       personBirthDate: [personBirthDate, Validators.required],
@@ -242,14 +243,14 @@ export class PersonFormComponent extends BaseComponent implements OnInit, OnDest
       universityID: [this.tempPerson?.universityID],
 
       personPhone: [this.tempPerson?.personPhone],
-      personCellPhone: [this.tempPerson?.personCellPhone, Validators.required],
+      personCellPhone: [this.tempPerson?.personCellPhone, [Validators.required, mobileValidator]],
 
       personStateID: [this.tempPerson?.personStateID, Validators.required],
       personCityID: [null, Validators.required],
       personRegion: [this.tempPerson?.personRegion, Validators.required],
       personArea: [this.tempPerson?.personArea, Validators.required],
 
-      personPostalCode: [this.tempPerson?.personPostalCode, Validators.compose([Validators.required, Validators.minLength(10), Validators.maxLength(10)])],
+      personPostalCode: [this.tempPerson?.personPostalCode, [Validators.required, postalCodeValidator]],
       personAddress: [this.tempPerson?.personAddress, Validators.required],
 
       personDescription: [this.tempPerson?.personDescription],

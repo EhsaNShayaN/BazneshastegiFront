@@ -21,19 +21,9 @@
           <mat-form-field appearance="outline">
             <mat-label>کدملی</mat-label>
             <input matInput type="text" formControlName="personNationalCode" required
-                   [minLength]="10" [maxLength]="10" onlyNumber class="ltr">
-            <mat-error
-              *ngIf="form.get('personNationalCode')?.touched && form.get('personNationalCode')?.hasError('required')">
-              کدملی الزامی است
-            </mat-error>
-            <mat-error
-              *ngIf="form.get('personNationalCode')?.touched && form.get('personNationalCode')?.hasError('minlength')">
-              کدملی باید 10 کاراکتر باشد.
-            </mat-error>
-            <mat-error
-              *ngIf="form.get('personNationalCode')?.touched && form.get('personNationalCode')?.hasError('maxlength')">
-              کدملی باید 10 کاراکتر باشد.
-            </mat-error>
+                   maxlength="10" onlyNumber class="ltr">
+            <mat-error *ngIf="form.get('personNationalCode')?.hasError('required')">کد ملی الزامی است</mat-error>
+            <mat-error *ngIf="form.get('personNationalCode')?.hasError('invalidNationalCode')">کد ملی معتبر نیست</mat-error>
           </mat-form-field>
         </div>
         <!-- ردیف 2 -->
@@ -167,19 +157,9 @@
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>کد پستی</mat-label>
           <input matInput type="text" formControlName="personPostalCode" required
-                 [minLength]="10" [maxLength]="10" onlyNumber class="ltr">
-          <mat-error
-            *ngIf="form.get('personPostalCode')?.touched && form.get('personPostalCode')?.hasError('required')">
-            کد پستی الزامی است
-          </mat-error>
-          <mat-error
-            *ngIf="form.get('personPostalCode')?.touched && form.get('personPostalCode')?.hasError('minlength')">
-            کد پستی باید 10 کاراکتر باشد.
-          </mat-error>
-          <mat-error
-            *ngIf="form.get('personPostalCode')?.touched && form.get('personPostalCode')?.hasError('maxlength')">
-            کد پستی باید 10 کاراکتر باشد.
-          </mat-error>
+                 maxlength="10" onlyNumber class="ltr">
+          <mat-error *ngIf="form.get('personPostalCode')?.hasError('required')">کد پستی الزامی است</mat-error>
+          <mat-error *ngIf="form.get('personPostalCode')?.hasError('invalidPostalCode')">کد پستی معتبر نیست</mat-error>
         </mat-form-field>
       </div>
     </div>
@@ -188,9 +168,8 @@
       <mat-form-field appearance="outline">
         <mat-label>موبایل</mat-label>
         <input matInput formControlName="personCellPhone" class="ltr" onlyNumber>
-        @if (form.controls['personCellPhone']['touched'] && form.controls['personCellPhone'].invalid) {
-          <mat-error>شماره موبایل الزامی است</mat-error>
-        }
+        <mat-error *ngIf="form.get('personCellPhone')?.hasError('required')">شماره موبایل الزامی است</mat-error>
+        <mat-error *ngIf="form.get('personCellPhone')?.hasError('invalidMobile')">شماره موبایل معتبر نیست</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>تلفن ثابت</mat-label>
@@ -228,26 +207,15 @@
       <mat-form-field appearance="outline">
         <mat-label>کدملی پشتیبان</mat-label>
         <input matInput type="text" formControlName="backupNationalCode" required
-               [minLength]="10" [maxLength]="10" onlyNumber class="ltr">
-        <mat-error
-          *ngIf="form.get('backupNationalCode')?.touched && form.get('backupNationalCode')?.hasError('required')">
-          کدملی پشتیبان الزامی است
-        </mat-error>
-        <mat-error
-          *ngIf="form.get('backupNationalCode')?.touched && form.get('backupNationalCode')?.hasError('minlength')">
-          کدملی پشتیبان باید 10 کاراکتر باشد.
-        </mat-error>
-        <mat-error
-          *ngIf="form.get('backupNationalCode')?.touched && form.get('backupNationalCode')?.hasError('maxlength')">
-          کدملی پشتیبان باید 10 کاراکتر باشد.
-        </mat-error>
+               maxlength="10" onlyNumber class="ltr">
+        <mat-error *ngIf="form.get('backupNationalCode')?.hasError('required')">کد ملی پشتیبان الزامی است</mat-error>
+        <mat-error *ngIf="form.get('backupNationalCode')?.hasError('invalidNationalCode')">کد ملی پشتیبان معتبر نیست</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>موبایل پشتیبان</mat-label>
         <input matInput formControlName="backupCellPhone" class="ltr" onlyNumber>
-        @if (form.controls['backupCellPhone']['touched'] && form.controls['backupCellPhone'].invalid) {
-          <mat-error>شماره موبایل پشتیبان الزامی است</mat-error>
-        }
+        <mat-error *ngIf="form.get('backupCellPhone')?.hasError('required')">شماره موبایل پشتیبان الزامی است</mat-error>
+        <mat-error *ngIf="form.get('backupCellPhone')?.hasError('invalidMobile')">شماره موبایل پشتیبان معتبر نیست</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>تلفن ثابت پشتیبان</mat-label>

@@ -16,6 +16,29 @@ export function urlValidator(control: UntypedFormControl): { [key: string]: any 
   return null;
 }
 
+export function nationalCodeValidator(control: UntypedFormControl) {
+  const code = String(control.value ?? '');
+  if (!code) return null;
+  if (!/^\d{10}$/.test(code) || /^(\d)\1{9}$/.test(code)) {
+    return {invalidNationalCode: true};
+  }
+
+  let sum = 0;
+  for (let i = 0; i < 9; i++) {
+    sum += Number(code[i]) * (10 - i);
+  }
+  const remainder = sum % 11;
+  const checkDigit = remainder < 2 ? remainder : 11 - remainder;
+  return Number(code[9]) === checkDigit ? null : {invalidNationalCode: true};
+}
+
+export function postalCodeValidator(control: UntypedFormControl) {
+  const code = String(control.value ?? '');
+  if (!code) return null;
+  const valid = /^[13456789]{5}\d{5}$/.test(code) && !/^(\d)\1{9}$/.test(code);
+  return valid ? null : {invalidPostalCode: true};
+}
+
 export function mobileValidator(control: UntypedFormControl): { [key: string]: any } | null {
   const urlRegexp = /^9[0-9]{9}$/i;
   let mobile = control.value?.toString() ?? '';
