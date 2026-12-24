@@ -9,7 +9,7 @@
     [value]="value"
     (input)="onInput($event)"
     (blur)="onBlur()"
-    onlyNumber
+    onlyNumber="currency"
   />
 
   <mat-error *ngIf="ngControl?.invalid && ngControl?.touched">

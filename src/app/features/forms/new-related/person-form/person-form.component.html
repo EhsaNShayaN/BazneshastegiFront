@@ -72,7 +72,7 @@
 
       <mat-form-field appearance="outline">
         <mat-label>تاریخ تولد</mat-label>
-        <input matInput [matDatepicker]="picker" formControlName="personBirthDate" class="ltr" onlyNumber
+        <input matInput [matDatepicker]="picker" formControlName="personBirthDate" class="ltr" onlyNumber="date"
                placeholder="تاریخ تولد">
         <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
         <mat-datepicker #picker></mat-datepicker>
