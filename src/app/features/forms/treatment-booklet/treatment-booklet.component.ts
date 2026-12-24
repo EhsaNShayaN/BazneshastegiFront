@@ -1,4 +1,5 @@
-import {Component, OnInit} from '@angular/core';
+import {Subscription} from 'rxjs';
+import {Component} from '@angular/core';
 import {Validators} from '@angular/forms';
 import {HealthBookletRequest} from './treatment-booklet.model';
 import {BaseFormComponent} from '../base-form-component';
@@ -13,14 +14,23 @@ import {MatRadioChange} from '@angular/material/radio';
   styleUrl: '../forms.scss',
   standalone: false
 })
-export class TreatmentBookletComponent extends BaseFormComponent implements OnInit {
-  calculateMedicalTreatmentCost?: CalculateMedicalTreatmentCostInfo;
+export class TreatmentBookletComponent extends BaseFormComponent {
+  calculateMedicalTreatmentCost: CalculateMedicalTreatmentCostInfo | null = null;
   medicalTreatmentServiceTypes: LookupInfo[] = [];
   medicalBookletReceiveTypes: LookupInfo[] = [];
 
-  constructor() {
-    super();
-    this.getRelations();
+  private costRequest?: Subscription;
+
+  get forDependent(): boolean {
+    return this.form.get('applicantRelationship')?.value === 'dependent';
+  }
+
+  recipientChanged() {
+    this.relatedPersonID = '';
+    this.relatedPerson = undefined;
+    this.relatedPersonIDError = false;
+    if (this.forDependent && !this.relationDataSource) this.getRelations();
+    this.calculateMedicalTreatment();
   }
 
   override createForm() {
@@ -31,6 +41,7 @@ export class TreatmentBookletComponent extends BaseFormComponent implements OnIn
       this.medicalBookletReceiveTypes = a.data;
     });
     this.form = this.fb.group({
+      applicantRelationship: this.fb.nonNullable.control('self'),
       issueTypeLookupID: ['', Validators.required],
       facilityReceiveTypeLookupID: ['', Validators.required],
       attachments: this.fb.array(
@@ -47,17 +58,29 @@ export class TreatmentBookletComponent extends BaseFormComponent implements OnIn
   }
 
   calculateMedicalTreatment() {
+    this.costRequest?.unsubscribe();
+    this.calculateMedicalTreatmentCost = null;
+    const dependentId = this.forDependent ? this.relatedPersonID : null;
+    if (this.forDependent && !dependentId) return;
     const medicalTreatmentServiceTypeId = this.form.get('issueTypeLookupID')?.value;
     const medicalBookletReceiveTypeId = this.form.get('facilityReceiveTypeLookupID')?.value;
-    if (this.relatedPersonID && medicalTreatmentServiceTypeId && medicalBookletReceiveTypeId) {
-      this.restApiService.calculateMedicalTreatmentCost(this.requestTypeID, medicalTreatmentServiceTypeId, this.relatedPersonID, medicalBookletReceiveTypeId)
+    if (medicalTreatmentServiceTypeId && medicalBookletReceiveTypeId) {
+      this.costRequest = this.restApiService.calculateMedicalTreatmentCost(
+        this.requestTypeID, medicalTreatmentServiceTypeId, dependentId, medicalBookletReceiveTypeId
+      )
         .subscribe((a: CalculateMedicalTreatmentCostResponse) => {
           this.calculateMedicalTreatmentCost = a.data[0];
         });
     }
   }
 
-  ngOnInit() {
+  override customFunction() {
+    this.recipientChanged();
+  }
+
+  override ngOnDestroy() {
+    this.costRequest?.unsubscribe();
+    super.ngOnDestroy();
   }
 
   override checkRelatedUser($event: MatRadioChange) {
@@ -66,9 +89,9 @@ export class TreatmentBookletComponent extends BaseFormComponent implements OnIn
   }
 
   submit() {
-    this.relatedPersonIDError = !this.relatedPersonID;
+    this.relatedPersonIDError = this.forDependent && !this.relatedPersonID;
     console.log(this.form.getRawValue());
-    if (this.form.valid && !this.relatedPersonIDError && this.calculateMedicalTreatmentCost) {
+    if (this.form.valid && !this.relatedPersonIDError) {
       const request: HealthBookletRequest = this.form.getRawValue();
       console.log('📌 فرم دفترچه درمانی ثبت شد:', request);
       const insert: InsertRequest = {
@@ -86,11 +109,11 @@ export class TreatmentBookletComponent extends BaseFormComponent implements OnIn
         requestID: '',
         requestTypeID: this.requestTypeID,
         personID: this.personInfo!.personID,
-        relatedPersonID: this.relatedPersonID,
+        relatedPersonID: this.forDependent ? this.relatedPersonID : '',
         issueTypeLookupID: request.issueTypeLookupID,
         facilityReceiveTypeLookupID: request.facilityReceiveTypeLookupID,
-        serviceCost: this.calculateMedicalTreatmentCost.serviceCost,
-        deliveryCost: this.calculateMedicalTreatmentCost.deliveryCost,
+        serviceCost: this.calculateMedicalTreatmentCost?.serviceCost ?? 0,
+        deliveryCost: this.calculateMedicalTreatmentCost?.deliveryCost ?? 0,
       };
       this.send(insert, insertComplementary);
     } else {

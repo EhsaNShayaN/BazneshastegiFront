@@ -2,6 +2,11 @@
 
 @if (form) {
   <form [formGroup]="form" (ngSubmit)="submit()" class="form-container">
+    <mat-radio-group formControlName="applicantRelationship" aria-label="گیرنده دفترچه"
+                     (change)="recipientChanged()" class="mb-2" fxLayout="row wrap">
+      <mat-radio-button value="self">برای خودم</mat-radio-button>
+      <mat-radio-button value="dependent">برای وابستگانم</mat-radio-button>
+    </mat-radio-group>
     <div fxLayout="row wrap">
 
       <div fxFlex="100" fxFlex.gt-xs="25">
@@ -36,7 +41,7 @@
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>هزینه ارسال(ریال)</mat-label>
           <input matInput [disabled]="true" class="ltr"
-                 [value]="calculateMedicalTreatmentCost?.deliveryCost | customCurrency">
+                 [value]="(calculateMedicalTreatmentCost?.deliveryCost ?? 0) | customCurrency">
         </mat-form-field>
       </div>
 
@@ -44,7 +49,7 @@
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>هزینه خدمات(ریال)</mat-label>
           <input matInput [disabled]="true" class="ltr"
-                 [value]="calculateMedicalTreatmentCost?.serviceCost | customCurrency">
+                 [value]="(calculateMedicalTreatmentCost?.serviceCost ?? 0) | customCurrency">
         </mat-form-field>
       </div>
       @if (calculateMedicalTreatmentCost?.messageForUser) {
@@ -54,7 +59,7 @@
           </div>
         </div>
       }
-      <div fxFlex="100" fxFlex.gt-xs="100">
+      <div *ngIf="forDependent" fxFlex="100" fxFlex.gt-xs="100">
         <h3>لیست وابستگان</h3>
         <mat-divider class="mt-1"></mat-divider>
 
