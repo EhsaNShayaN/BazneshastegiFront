@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component} from '@angular/core';
 import {Validators} from '@angular/forms';
 import {StationaryRequest} from './stationary.model';
 import {BaseFormComponent} from '../base-form-component';
@@ -13,7 +13,7 @@ import {GetRequestTypeConfigResponse} from '../../../core/models/GetRequestTypeC
   styleUrl: '../forms.scss',
   standalone: false
 })
-export class StationaryComponent extends BaseFormComponent implements OnInit {
+export class StationaryComponent extends BaseFormComponent {
   columnsToDisplay = [
     {key: 'mainpersonFirstName', name: 'نام'},
     {key: 'mainpersonLastName', name: 'نام خانوادگی'},
@@ -32,6 +32,13 @@ export class StationaryComponent extends BaseFormComponent implements OnInit {
   }
 
   override createForm() {
+    this.restApiService.getLookupData('WrittingSuppliesReceiver', '').subscribe((a: LookUpDataResponse) => {
+      if (this.personInfo!.genderID === '1') {
+        this.prizeReceivers = a.data.filter(s => s.lookUpID !== '25002');
+      } else {
+        this.prizeReceivers = a.data;
+      }
+    });
     this.form = this.fb.group({
       prizeReceiver: ['', Validators.required], // محصل یا دانشجو
       attachments: this.fb.array(
@@ -44,12 +51,6 @@ export class StationaryComponent extends BaseFormComponent implements OnInit {
           })
         )
       ),
-    });
-  }
-
-  ngOnInit() {
-    this.restApiService.getLookupData('WrittingSuppliesReceiver', '').subscribe((a: LookUpDataResponse) => {
-      this.prizeReceivers = a.data;
     });
   }
 
