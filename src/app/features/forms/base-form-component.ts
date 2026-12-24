@@ -1,4 +1,4 @@
-import {Directive, inject, OnDestroy, ViewChild} from '@angular/core';
+import {DestroyRef, Directive, inject, OnDestroy, ViewChild} from '@angular/core';
 import {BaseComponent} from '../../base-component';
 import {ActivatedRoute} from '@angular/router';
 import {PersonInfo} from '../../core/models/PersonInfoResponse';
@@ -19,7 +19,10 @@ import {CustomConstants} from '../../core/constants/custom.constants';
 import {MatRadioChange} from '@angular/material/radio';
 import {InsertInfo, InsertResponse} from '../../core/models/InsertResponse';
 import {InsertComplementaryResponse} from '../../core/models/InsertComplementaryResponse';
-import {Observable} from 'rxjs';
+import {firstValueFrom, Observable} from 'rxjs';
+import {MatDialog} from '@angular/material/dialog';
+import {NoopScrollStrategy} from '@angular/cdk/overlay';
+import {ConfirmRequestDialogComponent} from './confirm-request-dialog.component';
 import {BaseResult} from '../../core/models/BaseResult';
 import {RelatedListForPortal, RelatedListForPortalResponse} from '../../core/models/RelatedListForPortalResponse';
 import {SubmitLoadingDirective} from '../../core/directives/submit-loading.directive';
@@ -220,7 +223,36 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
 
   }
 
-  send(insert: InsertRequest, insertComplementary: InsertRequestComplementary) {
+  private readonly requestDialog = inject(MatDialog);
+  private readonly requestDestroyRef = inject(DestroyRef);
+  private submissionPending = false;
+
+  private async confirmSubmission(): Promise<boolean> {
+    if (this.submissionPending || !this.form.valid) return false;
+
+    this.submissionPending = true;
+    const dialog = this.requestDialog.open(ConfirmRequestDialogComponent, {
+      direction: 'rtl',
+      width: '380px',
+      panelClass: 'confirm-request-panel',
+      scrollStrategy: new NoopScrollStrategy(),
+      autoFocus: 'first-tabbable'
+    });
+    const unregister = this.requestDestroyRef.onDestroy(() => dialog.close(false));
+    const confirmed = await firstValueFrom(dialog.afterClosed());
+    unregister();
+
+    if (confirmed !== true || this.requestDestroyRef.destroyed || !this.form.valid) {
+      this.submissionPending = false;
+      return false;
+    }
+
+    this.startLoading();
+    return true;
+  }
+
+  async send(insert: InsertRequest, insertComplementary: InsertRequestComplementary) {
+    if (!await this.confirmSubmission()) return;
     this.restApiService.insert(insert).subscribe({
       next: (a: InsertResponse) => {
         if (a.isSuccess) {
@@ -253,9 +285,9 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
     });
   }
 
-  insert(insert: InsertRequest): Promise<InsertResponse | null> {
-    this.startLoading();
-    return new Promise(resolve => {
+  async insert(insert: InsertRequest): Promise<InsertResponse | null> {
+    if (!await this.confirmSubmission()) return null;
+    return new Promise<InsertResponse | null>(resolve => {
       this.restApiService.insert(insert).subscribe({
         next: (a: InsertResponse) => {
           if (a.isSuccess) {
@@ -266,7 +298,8 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
             this.stopLoading();
           }
         },
-        error: (err) => {
+        error: () => {
+          resolve(null);
           this.stopLoading();
         }
       });
@@ -298,6 +331,7 @@ export class BaseFormComponent extends BaseComponent implements OnDestroy {
   }
 
   stopLoading() {
+    this.submissionPending = false;
     this.btn?.stopLoading();
   }
 

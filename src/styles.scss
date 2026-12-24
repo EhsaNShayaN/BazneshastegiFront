@@ -443,3 +443,14 @@
   padding: 1rem;
   direction: rtl;
 }
+
+
+// Keep the scrolled page in place without fixing and shifting the root element.
+html:has(.cdk-overlay-pane.confirm-request-panel) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+
+  body {
+    overflow: visible;
+  }
+}
