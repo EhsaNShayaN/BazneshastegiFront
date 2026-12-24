@@ -37,7 +37,7 @@ export class EducationalIntroductionComponent extends BaseFormComponent implemen
       requestDescription: [null],
       facilityGiverLookupID: [null, Validators.required],
       facilityGiverDesc: [null],
-      profitOrDiscountPercent: [null, Validators.required],
+      profitOrDiscountPercent: [null],
       attachments: this.fb.array(
         this.requestTypeAttachments.map(s =>
           this.fb.group({
@@ -69,7 +69,8 @@ export class EducationalIntroductionComponent extends BaseFormComponent implemen
     this.relatedPersonIDError = this.form.get('applicantRelationship')?.value === 'وابستگانم' && !this.relatedPersonID;
     console.log(this.form.getRawValue());
     if (this.form.valid && !this.relatedPersonIDError) {
-      const request: EducationalIntroductionRequest = this.form.getRawValue();
+      const request = this.form.getRawValue();
+      const discount: string | number | null = request.profitOrDiscountPercent;
       console.log('📌 فرم معرفی نامه آموزشی ثبت شد:', request);
       const insert: InsertRequest = {
         personID: this.personInfo!.personID,
@@ -92,7 +93,7 @@ export class EducationalIntroductionComponent extends BaseFormComponent implemen
             requestDescription: request.requestDescription,
             facilityGiverLookupID: request.facilityGiverLookupID,
             facilityGiverDesc: request.facilityGiverDesc,
-            profitOrDiscountPercent: Number(request.profitOrDiscountPercent),
+            profitOrDiscountPercent: discount == null || discount === '' ? null : Number(discount),
           };
           this.call<EducationalIntroductionRequest>(insertResponse.data, this.restApiService.insertRequestComplementary_IntroduceToEducationalPlace(model));
         }
