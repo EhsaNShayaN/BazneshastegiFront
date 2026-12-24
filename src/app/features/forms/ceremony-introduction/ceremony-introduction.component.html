@@ -85,26 +85,30 @@
           </mat-error>
         </mat-form-field>
       </div>
-      <div fxFlex="100" fxFlex.gt-xs="50" class="pl-1">
+      <div fxFlex="100" fxFlex.gt-xs="50" class="mt-2 pl-1">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>تاریخ مراسم</mat-label>
-          <input #dateInput matInput [matDatepicker]="picker" formControlName="ceremonyDate" class="ltr" onlyNumber="date"
+          <input #dateInput matInput [matDatepicker]="picker" formControlName="ceremonyDate" class="ltr"
+                 onlyNumber="date"
                  (dateChange)="dateChanged(dateInput)" placeholder="تاریخ مراسم">
           <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
-          <mat-error *ngIf="form.get('ceremonyDate')?.touched &&
-                    form.get('ceremonyDate')?.hasError('required')">
+          <mat-error *ngIf="form.get('ceremonyDate')?.touched && form.get('ceremonyDate')?.hasError('required')">
             تاریخ مراسم اجباری می باشد
           </mat-error>
         </mat-form-field>
       </div>
-      <div fxFlex="100" fxFlex.gt-xs="50" class="pr-1">
+      <div fxFlex="100" fxFlex.gt-xs="50" class="mt-2 pr-1">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>تعداد مدعوین</mat-label>
-          <input matInput type="number" formControlName="ceremonyGuestCount" class="ltr text-left">
+          <input matInput onlyNumber formControlName="ceremonyGuestCount" class="ltr text-left">
+          <mat-error
+            *ngIf="form.get('ceremonyGuestCount')?.touched && form.get('ceremonyGuestCount')?.hasError('required')">
+            تعداد مدعوین اجباری می باشد
+          </mat-error>
         </mat-form-field>
       </div>
-      <div fxFlex="100" fxFlex.gt-xs="100">
+      <div fxFlex="100" fxFlex.gt-xs="100" class="mt-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>توضیحات</mat-label>
           <textarea matInput formControlName="requestDescription" rows="3"></textarea>

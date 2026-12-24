@@ -45,7 +45,7 @@ export class CeremonyIntroductionComponent extends BaseFormComponent implements 
       introducedToLookupID: ['', Validators.required],
       facilityDiscountPercent: [{value: null, disabled: true}, Validators.required],
       ceremonyDate: [null, Validators.required],
-      ceremonyGuestCount: [null],
+      ceremonyGuestCount: [null, Validators.required],
       applicantRelationship: ['خودم', Validators.required],
       requestDescription: [null],
       attachments: this.fb.array(
