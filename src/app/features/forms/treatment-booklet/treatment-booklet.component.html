@@ -12,7 +12,7 @@
       <div fxFlex="100" fxFlex.gt-xs="25">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>نوع درخواست</mat-label>
-          <mat-select formControlName="issueTypeLookupID" (selectionChange)="calculateMedicalTreatment()">
+          <mat-select #issueType formControlName="issueTypeLookupID" (selectionChange)="calculateMedicalTreatment()">
             @for (item of medicalTreatmentServiceTypes; track item.lookUpID) {
               <mat-option [value]="item.lookUpID">{{ item.lookUpName }}</mat-option>
             }
@@ -47,13 +47,15 @@
         </div>
       }
 
-      <div fxFlex="100" fxFlex.gt-xs="25">
-        <mat-form-field appearance="outline" class="w-100">
-          <mat-label>هزینه المثنی(ریال)</mat-label>
-          <input matInput [disabled]="true" class="ltr"
-                 [value]="(calculateMedicalTreatmentCost?.serviceCost ?? 0) | customCurrency">
-        </mat-form-field>
-      </div>
+      @if (issueType.value === '18004' || issueType.value === 18004) {
+        <div fxFlex="100" fxFlex.gt-xs="25">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>هزینه المثنی(ریال)</mat-label>
+            <input matInput [disabled]="true" class="ltr"
+                   [value]="(calculateMedicalTreatmentCost?.serviceCost ?? 0) | customCurrency">
+          </mat-form-field>
+        </div>
+      }
       @if (calculateMedicalTreatmentCost?.messageForUser) {
         <div fxFlex="100" fxFlex.gt-xs="100" class="mb-3">
           <div style="background-color: yellow; padding: 1rem; border: dashed 1px red">
