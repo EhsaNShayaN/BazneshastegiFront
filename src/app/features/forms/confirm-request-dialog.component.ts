@@ -1,11 +1,12 @@
 import {Component} from '@angular/core';
 import {MatButtonModule} from '@angular/material/button';
 import {MatDialogModule} from '@angular/material/dialog';
+import {DirectivesModule} from '../../core/directives/directives.module';
 
 @Component({
   selector: 'app-confirm-request-dialog',
   standalone: true,
-  imports: [MatDialogModule, MatButtonModule],
+  imports: [MatDialogModule, MatButtonModule, DirectivesModule],
   template: `
     <h2 mat-dialog-title>تأیید ارسال درخواست</h2>
     <mat-dialog-content>آیا از ارسال درخواست مطمئن هستید؟</mat-dialog-content>

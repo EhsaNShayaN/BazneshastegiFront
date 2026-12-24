@@ -203,9 +203,9 @@ a {
   font-weight: 500;
 }
 
-.app .mat-mdc-raised-button.mat-primary,
-.app .mat-mdc-unelevated-button.mat-primary,
-.app .mat-mdc-raised-button[color="primary"] {
+:is(.app, app-confirm-request-dialog) .mat-mdc-raised-button.mat-primary,
+:is(.app, app-confirm-request-dialog) .mat-mdc-unelevated-button.mat-primary,
+:is(.app, app-confirm-request-dialog) .mat-mdc-raised-button[color="primary"] {
   min-height: 48px;
   padding: 0 32px;
   font-size: 15px;
