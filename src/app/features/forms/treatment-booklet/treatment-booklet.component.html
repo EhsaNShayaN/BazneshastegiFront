@@ -26,7 +26,7 @@
       <div fxFlex="100" fxFlex.gt-xs="25" class="pr-2 pl-1">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>نحوه تحویل</mat-label>
-          <mat-select formControlName="facilityReceiveTypeLookupID" (selectionChange)="calculateMedicalTreatment()">
+          <mat-select #deliveryMethod formControlName="facilityReceiveTypeLookupID" (selectionChange)="calculateMedicalTreatment()">
             @for (item of medicalBookletReceiveTypes; track item.lookUpID) {
               <mat-option [value]="item.lookUpID">{{ item.lookUpName }}</mat-option>
             }
@@ -37,17 +37,19 @@
         </mat-form-field>
       </div>
 
-      <div fxFlex="100" fxFlex.gt-xs="25" class="pr-1 pl-2">
-        <mat-form-field appearance="outline" class="w-100">
-          <mat-label>هزینه ارسال(ریال)</mat-label>
-          <input matInput [disabled]="true" class="ltr"
-                 [value]="(calculateMedicalTreatmentCost?.deliveryCost ?? 0) | customCurrency">
-        </mat-form-field>
-      </div>
+      @if (deliveryMethod.value === '24001' || deliveryMethod.value === 24001) {
+        <div fxFlex="100" fxFlex.gt-xs="25" class="pr-1 pl-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>هزینه ارسال(ریال)</mat-label>
+            <input matInput [disabled]="true" class="ltr"
+                   [value]="(calculateMedicalTreatmentCost?.deliveryCost ?? 0) | customCurrency">
+          </mat-form-field>
+        </div>
+      }
 
       <div fxFlex="100" fxFlex.gt-xs="25">
         <mat-form-field appearance="outline" class="w-100">
-          <mat-label>هزینه خدمات(ریال)</mat-label>
+          <mat-label>هزینه المثنی(ریال)</mat-label>
           <input matInput [disabled]="true" class="ltr"
                  [value]="(calculateMedicalTreatmentCost?.serviceCost ?? 0) | customCurrency">
         </mat-form-field>
