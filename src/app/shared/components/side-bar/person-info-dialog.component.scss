@@ -1,0 +1,39 @@
+h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+img {
+  max-width: 88px;
+  /*width: 76px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 8px;*/
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+dt {
+  font-size: .85rem;
+}
+
+dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+section {
+  border-top: 1px solid #8884;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.address {
+  grid-column: 1 / -1;
+}

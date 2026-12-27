@@ -9,7 +9,5 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 export class DialogContentComponent {
   constructor(public dialogRef: MatDialogRef<DialogContentComponent>,
               @Inject(MAT_DIALOG_DATA) public data: any) {
-
-    console.log('DialogContentComponent', data);
   }
 }

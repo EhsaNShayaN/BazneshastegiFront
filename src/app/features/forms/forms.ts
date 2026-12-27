@@ -3,11 +3,12 @@ import {PureComponent} from '../../pure-component';
 import {PersonInfo, PersonInfoResponse} from '../../core/models/PersonInfoResponse';
 import {RestApiService} from '../../core/rest-api.service';
 import {RequestType, RequestTypeResponse} from '../../core/models/RequestTypeResponse';
-import {Router} from '@angular/router';
+import {NavigationEnd, Router} from '@angular/router';
 import {GetRequestTypeGuide, GetRequestTypeGuideResponse} from '../../core/models/GetRequestTypeGuideResponse';
 import {MatDialog} from '@angular/material/dialog';
 import {DialogContentComponent} from '../dialog-content/dialog-content.component';
 import {BaseFormComponent} from './base-form-component';
+import {filter} from 'rxjs';
 
 @Component({
   selector: 'app-forms',
@@ -42,6 +43,12 @@ export class Forms extends PureComponent implements OnInit, OnDestroy {
     this.restApiService.getRequestTypes().subscribe((a: RequestTypeResponse) => {
       this.requestTypes = a.data;
     });
+    this.openInitDialog();
+    this.router.events.pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        if (event.urlAfterRedirects === '/') return;
+        this.openInitDialog();
+      });
   }
 
   selectForm($event: string) {
@@ -52,6 +59,13 @@ export class Forms extends PureComponent implements OnInit, OnDestroy {
       this.router.navigate([url]).then(() => {
       });
     }
+  }
+
+  openInitDialog() {
+    this.dialog.open(DialogContentComponent, {
+      width: '400px',
+      data: {title: 'توجه', content: 'لطفاً راهنما را مطالعه فرمایید.'}
+    });
   }
 
   openHelpDialog() {

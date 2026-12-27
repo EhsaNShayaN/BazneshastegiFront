@@ -1,0 +1,54 @@
+<h2 mat-dialog-title>اطلاعات فردی</h2>
+<mat-dialog-content>
+  <dl>
+    <div><img [src]="person.picture || '/assets/no-profile.png'" alt="تصویر شخص"></div>
+    @for (field of [
+      ['نام', person.personFirstName],
+      ['نام خانوادگی', person.personLastName],
+      ['کد ملی', person.personNationalCode],
+      ['شماره شناسنامه', person.personCertificateNo],
+      ['نام پدر', person.personFatherName],
+      ['تاریخ تولد', birthDateText],
+      ['استان محل تولد', states()?.get(person.personBirthPlaceStateID)],
+      ['شهر محل تولد', birthCities()?.get(person.personBirthPlaceCityID)]
+    ]; track field[0]) {
+      <div><dt>{{ field[0] }}</dt><dd><bdi>{{ field[1] || '—' }}</bdi></dd></div>
+    }
+  </dl>
+  <section>
+    <h3>نشانی و اطلاعات تماس</h3>
+    <dl>
+      @for (field of [
+        ['استان', states()?.get(person.personStateID)],
+        ['شهر', cities()?.get(person.personCityID)],
+        ['منطقه', person.personRegion],
+        ['ناحیه', person.personArea],
+        ['کد پستی', person.personPostalCode],
+        ['موبایل', person.personCellPhone],
+        ['تلفن ثابت', person.personPhone],
+        ['طول جغرافیایی', person.longitude],
+        ['عرض جغرافیایی', person.latitude]
+      ]; track field[0]) {
+        <div><dt>{{ field[0] }}</dt><dd><bdi>{{ field[1] === '' ? '—' : (field[1] ?? '—') }}</bdi></dd></div>
+      }
+      <div class="address"><dt>آدرس</dt><dd>{{ person.personAddress || '—' }}</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h3>مشخصات پشتیبان</h3>
+    <dl>
+      @for (field of [
+        ['نام', person.backupFirstName],
+        ['نام خانوادگی', person.backupLastName],
+        ['کد ملی', person.backupNationalCode],
+        ['موبایل', person.backupCellphone],
+        ['تلفن ثابت', person.backupPhone]
+      ]; track field[0]) {
+        <div><dt>{{ field[0] }}</dt><dd><bdi>{{ field[1] || '—' }}</bdi></dd></div>
+      }
+    </dl>
+  </section>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-flat-button mat-dialog-close>بستن</button>
+</mat-dialog-actions>

@@ -11,6 +11,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: 'iransans-fanum';
   src: url('../../../assets/fonts/iransans-fanum/IRANSansWebFaNum.woff') format('woff');
@@ -18,6 +19,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: 'iransans-fanum';
   src: url('../../../assets/fonts/iransans-fanum/IRANSansWebFaNumMedium.woff') format('woff');
@@ -25,6 +27,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: 'iransans-fanum';
   src: url('../../../assets/fonts/iransans-fanum/IRANSansWebFaNumBold.woff') format('woff');
@@ -174,6 +177,7 @@ a {
     background-color: #fff;
     border-radius: var(--bz-radius);
   }
+
   --mdc-outlined-text-field-outline-width: 2px;
   --mdc-outlined-text-field-focus-outline-width: 2px;
   --mat-form-field-outlined-outline-width: 2px;
@@ -449,6 +453,7 @@ a {
 
       .bz-icon {
         background-color: var(--bz-main);
+        cursor: pointer;
 
         .mat-icon {
           color: #fff;
@@ -482,6 +487,7 @@ a {
       margin-top: 3px;
     }
   }
+
   .bz-nav-scroll {
     list-style: none;
     margin: 0;

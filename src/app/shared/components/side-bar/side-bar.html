@@ -24,7 +24,7 @@
     <!-- user -->
     <li class="bz-nav-item bz-nav-user">
       <div class="bz-nav-link">
-        <span class="bz-icon"><mat-icon>person</mat-icon></span>
+        <span class="bz-icon" (click)="openPersonInfo()"><mat-icon>person</mat-icon></span>
         <span>
           @if (personInfo) {
             {{ personInfo.personFirstName }} {{ personInfo.personLastName }}
