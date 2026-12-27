@@ -1,1 +1,118 @@
-RetirementStatementDetailsComponent
+@let s = statement$ | async;
+@if (s === undefined) {
+  <p role="status">در حال دریافت حکم بازنشستگی…</p>
+} @else if (!s) {
+  <p role="alert">دریافت حکم بازنشستگی امکان‌پذیر نیست.</p>
+} @else {
+  @let profile = profile$ | async;
+  @let p = s.personID && profile?.personID === s.personID ? profile : null;
+  <article dir="rtl" aria-label="حکم بازنشستگی">
+    <header>
+      <div><img src="assets/logo1.png" alt="">سازمان بازنشستگی شهرداری تهران</div>
+      <div>بسمه تعالی<h1>حکم بازنشستگی</h1></div>
+      <div><span class="qr">QR CODE</span>سریال حکم: {{ s.retirementStatementSerial ?? '—' }}</div>
+    </header>
+
+    <table>
+      <caption>مشخصات فردی</caption>
+      <tbody>
+        <tr>
+          <td>کد ملی: {{ p?.personNationalCode || '—' }}</td>
+          <td>نام: {{ p?.personFirstName || '—' }}</td>
+          <td>نام خانوادگی: {{ p?.personLastName || '—' }}</td>
+          <td>شماره بازنشستگی: {{ p?.retiredID ?? '—' }}</td>
+        </tr>
+        <tr>
+          <td>شماره شناسنامه: {{ p?.personCertificateNo || '—' }}</td>
+          <td>نام پدر: {{ p?.personFatherName || '—' }}</td>
+          <td>تاریخ تولد: <bdi dir="ltr">{{ date(p?.personBirthDate) }}</bdi></td>
+          <td>محل تولد: {{ p?.birthPlace || '—' }}</td>
+        </tr>
+        <tr>
+          <td>جنسیت: {{ p?.gender || '—' }}</td>
+          <td>تعداد فرزندان: {{ s.retirementStatementChildrenCount ?? '—' }}</td>
+          <td>تعداد افراد تحت تکفل: {{ s.retirementStatementRelatedCount ?? '—' }}</td>
+          <td>کد درمانی: —</td>
+        </tr>
+        <tr><td>وضعیت تأهل: {{ p?.marital || '—' }}</td><td colspan="3">کد پستی: {{ p?.personPostalCode || '—' }}</td></tr>
+        <tr><td colspan="4"><div class="veteran">وضعیت ایثارگری:
+          @for (label of ['خانواده شهید', 'جانباز', 'آزاده', 'رزمنده', 'شهید', 'فرزند شهید']; track label) {
+            <span>□ {{ label }}</span>
+          }
+        </div></td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>مشخصات پرسنلی</caption>
+      <tbody>
+        <tr>
+          <td>تاریخ بازنشستگی: <bdi dir="ltr">{{ date(s.retirementDate || p?.retirementDate) }}</bdi></td>
+          <td>آخرین پست سازمانی: —</td><td>آخرین محل خدمت: —</td>
+        </tr>
+        <tr>
+          <td>سابقه حقیقی بازنشسته: {{ p?.duration || '—' }}</td>
+          <td>سابقه ارفاقی بازنشسته: —</td><td>سنوات بازنشستگی: —</td>
+        </tr>
+        <tr>
+          <td>گروه: {{ s.retiredGroup ?? '—' }}</td>
+          <td>مستند قانونی: {{ s.retirementDocumentName || '—' }}</td>
+          <td>مدرک تحصیلی: {{ p?.educationTypeName || '—' }}</td>
+        </tr>
+        <tr><td colspan="2">نوع حکم: {{ s.retirementStatementTypeName || '—' }}</td>
+          <td>تاریخ فوت: {{ s.deathTimeForTemplate || '—' }}</td></tr>
+      </tbody>
+    </table>
+
+    <table class="related">
+      <caption>مشخصات افراد تحت تکفل</caption>
+      <thead><tr><th>ردیف</th><th>کد ملی</th><th>نام</th><th>نام خانوادگی</th><th>نام پدر</th><th>نسبت</th><th>تاریخ تولد</th></tr></thead>
+      <tbody>
+        @for (r of s.retirementStatementRelatedList; track $index) {
+          <tr><td>{{ $index + 1 }}</td><td>{{ r.personNationalCode || '—' }}</td>
+            <td>{{ r.personFirstName || '—' }}</td><td>{{ r.personLastName || '—' }}</td>
+            <td>{{ r.personFatherName || '—' }}</td><td>{{ r.relationshipWithParentName || '—' }}</td>
+            <td dir="ltr">{{ date(r.personBirthDate) }}</td></tr>
+        } @empty {
+          <tr><td colspan="7">—</td></tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="details">
+      <table>
+        <caption>شرح حکم</caption>
+        <tbody><tr><td class="description">{{ s.retirementStatementDesc || '—' }}</td></tr></tbody>
+      </table>
+      <table>
+        <caption>آیتم‌های حکم</caption>
+        <tbody>
+          @for (item of s.retirementStatementAmountList; track $index) {
+            <tr><td>{{ item.retirementStatementItemName || '—' }}</td>
+              <td dir="ltr">{{ amount(item.retirementStatementItemAmount) }}</td></tr>
+          }
+        </tbody>
+        <tfoot><tr><td colspan="2">جمع کل به ریال: <bdi dir="ltr">{{ amount(s.sumRetirementStatementAmount) }}</bdi></td></tr></tfoot>
+      </table>
+    </div>
+
+    <table>
+      <tbody>
+        <tr>
+          <td>تاریخ اجرا: <bdi dir="ltr">{{ date(s.retirementStatementRunDate) }}</bdi></td>
+          <td>تاریخ صدور: <bdi dir="ltr">{{ date(s.retirementStatementIssueDate) }}</bdi></td>
+          <td>شماره صدور: <bdi dir="ltr">{{ s.retirementStatementNo || '—' }}</bdi></td>
+        </tr>
+        <tr><td colspan="3" class="signature">
+          @if (s.documentSignature; as sign) {
+            @if (signature(sign); as image) {
+              <img [src]="image" alt="امضای حکم">
+            } @else {
+              {{ sign }}
+            }
+          }
+        </td></tr>
+      </tbody>
+    </table>
+  </article>
+}

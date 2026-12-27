@@ -1,0 +1,90 @@
+:host {
+  display: block;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 12px;
+}
+
+article {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 780px;
+  max-width: 1040px;
+  margin: auto;
+  padding: 24px;
+  background: white;
+  color: #141b22;
+  font-size: 13px;
+  line-height: 1.8;
+  display: grid;
+  gap: 18px;
+}
+
+header {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  align-items: center;
+  font-weight: 600;
+}
+
+header img, .qr {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin: 0 auto 4px;
+  filter: grayscale(1) brightness(.45);
+}
+
+.qr {
+  border: 1px solid;
+  font: 11px/64px sans-serif;
+}
+
+h1 { margin: 12px 0 0; font-size: 1.25em; font-weight: bold; }
+
+table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  color: inherit;
+  font: inherit;
+}
+
+caption, th, td {
+  border: 1px solid #54616d;
+  padding: 3px 7px;
+  overflow-wrap: anywhere;
+}
+
+caption {
+  caption-side: top;
+  border-bottom: 0;
+  color: inherit;
+  text-align: center;
+}
+
+caption, th, tfoot { font-weight: 700; }
+.related { table-layout: auto; text-align: center; }
+.related th { text-align: center; }
+.related th:first-child { width: 5%; }
+.veteran { display: flex; justify-content: space-between; }
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.description { white-space: pre-line; text-align: justify; vertical-align: top; height: 10em; }
+.signature { height: 7em; text-align: left; padding-left: 2em; white-space: pre-line; }
+.signature img { max-width: 160px; max-height: 7em; }
+
+@media print {
+  :host { overflow: visible; padding: 0; }
+  article { min-width: 0; padding: 0; gap: 3mm; font-size: 9pt; }
+  tr, .details, header { break-inside: avoid; }
+  caption { break-after: avoid; }
+  th, td, caption { padding: 1px 4px; }
+}
