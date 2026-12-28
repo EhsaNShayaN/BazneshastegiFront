@@ -39,6 +39,7 @@ import {AppConfigService} from './services/config.service';
 import {GetRequestHistoryByRequestNOResponse} from './models/GetRequestHistoryByRequestNOResponse';
 import {RetirementStatementListForPortalResponse, RetirementStatementResponse} from './models/RetirementStatementListForPortalResponse';
 import {PayListForPortalResponse, PayResponse} from './models/PayResponse';
+import {AllRequestsForPortalResponse} from './models/AllRequestsForPortalResponse';
 
 @Injectable({
   providedIn: 'root'
@@ -386,6 +387,12 @@ export class RestApiService {
 
   getPay(payID: string): Observable<any> {
     return this.http.get<PayResponse>(`${endpoint(this.config.apiUrl)}forms/getPay?payID=${payID}`).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  getAllRequestsForPortal(): Observable<any> {
+    return this.http.get<AllRequestsForPortalResponse>(`${endpoint(this.config.apiUrl)}forms/getAllRequestsForPortal`).pipe(
       catchError(this.handleError)
     );
   }

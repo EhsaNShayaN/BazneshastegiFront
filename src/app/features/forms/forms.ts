@@ -43,11 +43,10 @@ export class Forms extends PureComponent implements OnInit, OnDestroy {
     this.restApiService.getRequestTypes().subscribe((a: RequestTypeResponse) => {
       this.requestTypes = a.data;
     });
-    this.openInitDialog();
+    this.openInitDialog(window.location.pathname);
     this.router.events.pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
-        if (event.urlAfterRedirects === '/') return;
-        this.openInitDialog();
+        this.openInitDialog(event.urlAfterRedirects);
       });
   }
 
@@ -61,7 +60,11 @@ export class Forms extends PureComponent implements OnInit, OnDestroy {
     }
   }
 
-  openInitDialog() {
+  openInitDialog(url: string) {
+    const invalidFixUrls = ['/', '/forms/all-requests', '/forms/pays', '/forms/retirement-statements'];
+    const invalidUrls = ['/pay/', '/retirement-statement/'];
+    if (invalidFixUrls.find(s => s === url)) return;
+    if (invalidUrls.some(u => url.includes(u))) return;
     this.dialog.open(DialogContentComponent, {
       width: '400px',
       data: {title: 'توجه', content: 'لطفاً راهنما را مطالعه فرمایید.'}

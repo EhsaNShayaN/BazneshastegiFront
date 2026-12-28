@@ -29,15 +29,11 @@ export class RetirementStatementsListComponent extends BaseComponent implements 
 
   ngOnInit() {
     this.restApiService.getRetirementStatementListForPortal().subscribe((res: RetirementStatementListForPortalResponse) => {
-      console.log(res);
-    });
-    this.restApiService.getRetirementStatementListForPortal().subscribe((res: RetirementStatementListForPortalResponse) => {
       res.data.forEach((e: RetirementStatementListForPortal) => {
         //e.payDebitAmount = Math.abs(e.payDebitAmount ?? 0);
         e.retirementStatementRunDate = this.convertToPersianDate(e.retirementStatementRunDate ?? '');
         e.retirementStatementIssueDate = this.convertToPersianDate(e.retirementStatementIssueDate ?? '');
       })
-      console.log(res.data);
       this.setData(res.data);
     });
   }
