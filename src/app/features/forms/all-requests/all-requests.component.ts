@@ -4,6 +4,7 @@ import {MatTableDataSource} from '@angular/material/table';
 import {AllRequestsForPortal, AllRequestsForPortalResponse} from '../../../core/models/AllRequestsForPortalResponse';
 import {RestApiService} from '../../../core/rest-api.service';
 import * as moment from 'jalali-moment';
+import {PrintResponse} from '../../../core/models/PrintResponse';
 
 @Component({
   selector: 'app-pays-list',
@@ -44,5 +45,12 @@ export class AllRequestsComponent extends BaseComponent implements OnInit {
 
   private setData(result: AllRequestsForPortal[]) {
     this.dataSource = new MatTableDataSource<AllRequestsForPortal>(result);
+  }
+
+  print(requestID: any) {
+    this.restApiService.getPrint(requestID).subscribe((res: PrintResponse) => {
+      const x = res.data;
+      console.log(x);
+    });
   }
 }

@@ -40,6 +40,7 @@ import {GetRequestHistoryByRequestNOResponse} from './models/GetRequestHistoryBy
 import {RetirementStatementListForPortalResponse, RetirementStatementResponse} from './models/RetirementStatementListForPortalResponse';
 import {PayListForPortalResponse, PayResponse} from './models/PayResponse';
 import {AllRequestsForPortalResponse} from './models/AllRequestsForPortalResponse';
+import {PrintResponse} from './models/PrintResponse';
 
 @Injectable({
   providedIn: 'root'
@@ -393,6 +394,12 @@ export class RestApiService {
 
   getAllRequestsForPortal(): Observable<any> {
     return this.http.get<AllRequestsForPortalResponse>(`${endpoint(this.config.apiUrl)}forms/getAllRequestsForPortal`).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  getPrint(requestID: string): Observable<any> {
+    return this.http.get<PrintResponse>(`${endpoint(this.config.apiUrl)}forms/getPrint?requestID=${requestID}`).pipe(
       catchError(this.handleError)
     );
   }

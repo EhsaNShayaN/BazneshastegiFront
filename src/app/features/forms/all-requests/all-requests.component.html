@@ -13,9 +13,8 @@
                     {{ i + 1 }}
                   }
                   @case ('print') {
-                    @if (!element.isPrintable) {
-                      <a mat-icon-button class="mobile-toggle"
-                         [routerLink]="['/forms/retirement-statement', element.retirementStatementId]">
+                    @if (element.isPrintable) {
+                      <a mat-icon-button class="mobile-toggle" (click)="print(element.requestID)">
                         <mat-icon>print</mat-icon>
                       </a>
                     }
