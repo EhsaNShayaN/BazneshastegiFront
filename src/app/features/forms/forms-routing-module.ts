@@ -29,7 +29,7 @@ import {RetirementStatementsListComponent} from './retirement-statements/retirem
 import {RetirementStatementDetailsComponent} from './retirement-statements/retirement-statement-details/retirement-statement-details.component';
 import {PaysListComponent} from './pays/pays-list/pays-list.component';
 import {PayDetailsComponent} from './pays/pay-details/pay-details.component';
-import {AllRequestsComponent} from './all-requests/all-requests.component';
+import {Track} from './track/track';
 
 const routes: Routes = [
   {path: 'ceremony-introduction/:id', component: CeremonyIntroductionComponent},
@@ -63,7 +63,7 @@ const routes: Routes = [
   {path: 'retirement-statement/:id', component: RetirementStatementDetailsComponent},
   {path: 'pays', component: PaysListComponent},
   {path: 'pay/:id', component: PayDetailsComponent},
-  {path: 'all-requests', component: AllRequestsComponent},
+  {path: 'track', component: Track},
 ];
 
 @NgModule({

@@ -61,7 +61,7 @@ export class Forms extends PureComponent implements OnInit, OnDestroy {
   }
 
   openInitDialog(url: string) {
-    const invalidFixUrls = ['/', '/forms/all-requests', '/forms/pays', '/forms/retirement-statements'];
+    const invalidFixUrls = ['/', '/forms/track', '/forms/pays', '/forms/retirement-statements'];
     const invalidUrls = ['/pay/', '/retirement-statement/'];
     if (invalidFixUrls.find(s => s === url)) return;
     if (invalidUrls.some(u => url.includes(u))) return;

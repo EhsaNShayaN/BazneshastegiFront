@@ -8,7 +8,6 @@ const pagesChildren: Routes = [
 // صفحات عمومی
   {path: 'auth', loadChildren: () => import('./features/auth/auth-module').then(m => m.AuthModule)},
   {path: 'about', loadChildren: () => import('./features/about/about-module').then(m => m.AboutModule)},
-  {path: 'track', loadChildren: () => import('./features/track/track-module').then(m => m.TrackModule)},
   {path: 'contact', loadChildren: () => import('./features/contact/contact-module').then(m => m.ContactModule)},
   {path: 'faq', loadChildren: () => import('./features/faq/faq-module').then(m => m.FaqModule)},
   {

@@ -1,9 +1,3 @@
-<div class="mb-2">
-  <a mat-stroked-button color="primary" [routerLink]="'/'">
-    <mat-icon>home</mat-icon>
-    بازگشت به صفحه اصلی
-  </a>
-</div>
 <form [formGroup]="form" (ngSubmit)="submit()" class="form-container">
   <div fxLayout="row wrap">
     <div fxFlex="75" fxFlex.gt-xs="75">
@@ -20,6 +14,7 @@
     </div>
   </div>
 </form>
+<mat-divider class="mt-1"></mat-divider>
 @if (dataSource) {
   <table [dataSource]="dataSource" class="w-100 mt-3" mat-table multiTemplateDataRows>
     @for (column of columnsToDisplay; track column.key) {
@@ -52,4 +47,39 @@
     </tr>
   </table>
   <mat-paginator #page [length]="totalCount" [pageSizeOptions]="[10, 50, 100]"></mat-paginator>
+  <mat-divider class="mt-1"></mat-divider>
 }
+<div fxLayout="row" class="w-100">
+  <div fxFlex="100">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between start">
+      <div fxFlex="100">
+        <table [dataSource]="requestsDataSource" class="w-100 mt-3 payslip-info border-bottom" mat-table>
+          @for (column of requestsColumns; track column.key) {
+            <ng-container matColumnDef="{{column.key}}">
+              <th class="text-center" *matHeaderCellDef mat-header-cell>{{ column.name }}</th>
+              <td class="text-center" *matCellDef="let element; let i = index;" mat-cell>
+                @switch (column.key) {
+                  @case ('row') {
+                    {{ i + 1 }}
+                  }
+                  @case ('print') {
+                    @if (element.isPrintable) {
+                      <a mat-icon-button class="mobile-toggle" (click)="print(element.requestID)">
+                        <mat-icon>print</mat-icon>
+                      </a>
+                    }
+                  }
+                  @default {
+                    {{ element[column.key] }}
+                  }
+                }
+              </td>
+            </ng-container>
+          }
+          <tr *matHeaderRowDef="requestsDisplayedColumns" mat-header-row></tr>
+          <tr *matRowDef="let element; columns: requestsDisplayedColumns;" mat-row></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

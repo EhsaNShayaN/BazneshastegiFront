@@ -40,7 +40,7 @@ import {RetirementStatementsListComponent} from './retirement-statements/retirem
 import {RetirementStatementDetailsComponent} from './retirement-statements/retirement-statement-details/retirement-statement-details.component';
 import {PaysListComponent} from './pays/pays-list/pays-list.component';
 import {PayDetailsComponent} from './pays/pay-details/pay-details.component';
-import {AllRequestsComponent} from './all-requests/all-requests.component';
+import {Track} from './track/track';
 
 @NgModule({
   declarations: [
@@ -74,7 +74,7 @@ import {AllRequestsComponent} from './all-requests/all-requests.component';
     RetirementStatementDetailsComponent,
     PaysListComponent,
     PayDetailsComponent,
-    AllRequestsComponent,
+    Track,
   ],
   imports: [
     CommonModule,
@@ -120,7 +120,7 @@ import {AllRequestsComponent} from './all-requests/all-requests.component';
     RetirementStatementDetailsComponent,
     PaysListComponent,
     PayDetailsComponent,
-    AllRequestsComponent,
+    Track,
   ]
 })
 export class FormsSharedModule {
