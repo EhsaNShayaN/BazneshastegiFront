@@ -14,10 +14,10 @@ import * as moment from 'jalali-moment';
 export class RetirementStatementsListComponent extends BaseComponent implements OnInit {
   earningsColumns = [
     {key: 'row', name: 'ردیف'},
-    {key: 'retirementStatementNo', name: 'retirementStatementNo'},
-    {key: 'retirementStatementTypeName', name: 'retirementStatementTypeName'},
-    {key: 'retirementStatementRunDate', name: 'retirementStatementRunDate'},
-    {key: 'retirementStatementIssueDate', name: 'retirementStatementIssueDate'},
+    {key: 'retirementStatementNo', name: 'شماره صدور'},
+    {key: 'retirementStatementTypeName', name: 'نوع حکم'},
+    {key: 'retirementStatementRunDate', name: 'تاریخ اجرا'},
+    {key: 'retirementStatementIssueDate', name: 'تاریخ صدور'},
     {key: 'details', name: 'جزئیات'},
   ];
   earningsDisplayedColumns: string[] = this.earningsColumns.map(s => s.key);
